@@ -1,0 +1,35 @@
+// Code-level view for mealie.middleware
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.middleware {
+    locale_context = module "locale_context"
+  }
+
+
+  // Outbound imports from mealie.middleware to other packages
+  mealie.backend.middleware.locale_context -> mealie.backend.lang
+
+  // Inbound imports from other packages into mealie.middleware
+  mealie.backend.app-mod -> mealie.backend.middleware.locale_context
+}
+
+views {
+  view code-middleware of mealie.backend.middleware {
+    title "Code — mealie.middleware"
+    description "Module-level imports within mealie.middleware (from grimp.dot)"
+
+    group "middleware (root)" {
+      include mealie.backend.middleware.locale_context
+    }
+
+    include mealie.backend.middleware.* -> mealie.backend.middleware.*
+
+    // Boundary components
+    include mealie.backend.app-mod, mealie.backend.lang
+    include mealie.backend.middleware.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.middleware.*
+
+    autoLayout TopBottom
+  }
+}

@@ -1,0 +1,466 @@
+// Code-level view for mealie.services
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.services {
+    _base_service = module "_base_service"
+    backups_v2-alchemy_exporter = module "backups_v2.alchemy_exporter"
+    backups_v2-backup_file = module "backups_v2.backup_file"
+    backups_v2-backup_v2 = module "backups_v2.backup_v2"
+    email = module "email"
+    email-email_senders = module "email.email_senders"
+    email-email_service = module "email.email_service"
+    event_bus_service-event_bus_listeners = module "event_bus_service.event_bus_listeners"
+    event_bus_service-event_bus_service = module "event_bus_service.event_bus_service"
+    event_bus_service-event_types = module "event_bus_service.event_types"
+    event_bus_service-publisher = module "event_bus_service.publisher"
+    exporter = module "exporter"
+    exporter-_abc_exporter = module "exporter._abc_exporter"
+    exporter-exporter = module "exporter.exporter"
+    exporter-recipe_exporter = module "exporter.recipe_exporter"
+    group_services-group_service = module "group_services.group_service"
+    group_services-labels_service = module "group_services.labels_service"
+    household_services-household_service = module "household_services.household_service"
+    household_services-shopping_lists = module "household_services.shopping_lists"
+    migrations = module "migrations"
+    migrations-_migration_base = module "migrations._migration_base"
+    migrations-chowdown = module "migrations.chowdown"
+    migrations-cookn = module "migrations.cookn"
+    migrations-copymethat = module "migrations.copymethat"
+    migrations-mealie_alpha = module "migrations.mealie_alpha"
+    migrations-myrecipebox = module "migrations.myrecipebox"
+    migrations-nextcloud = module "migrations.nextcloud"
+    migrations-paprika = module "migrations.paprika"
+    migrations-plantoeat = module "migrations.plantoeat"
+    migrations-recipekeeper = module "migrations.recipekeeper"
+    migrations-tandoor = module "migrations.tandoor"
+    migrations-utils-database_helpers = module "migrations.utils.database_helpers"
+    migrations-utils-migration_alias = module "migrations.utils.migration_alias"
+    migrations-utils-migration_helpers = module "migrations.utils.migration_helpers"
+    openai = module "openai"
+    openai-openai = module "openai.openai"
+    parser_services = module "parser_services"
+    parser_services-_base = module "parser_services._base"
+    parser_services-brute = module "parser_services.brute"
+    parser_services-brute-process = module "parser_services.brute.process"
+    parser_services-ingredient_parser = module "parser_services.ingredient_parser"
+    parser_services-openai = module "parser_services.openai"
+    parser_services-openai-parser = module "parser_services.openai.parser"
+    parser_services-parser_utils = module "parser_services.parser_utils"
+    parser_services-parser_utils-string_utils = module "parser_services.parser_utils.string_utils"
+    parser_services-parser_utils-unit_utils = module "parser_services.parser_utils.unit_utils"
+    query_filter-builder = module "query_filter.builder"
+    query_filter-keywords = module "query_filter.keywords"
+    query_filter-operators = module "query_filter.operators"
+    recipe-recipe_bulk_service = module "recipe.recipe_bulk_service"
+    recipe-recipe_data_service = module "recipe.recipe_data_service"
+    recipe-recipe_service = module "recipe.recipe_service"
+    recipe-template_service = module "recipe.template_service"
+    scheduler = module "scheduler"
+    scheduler-runner = module "scheduler.runner"
+    scheduler-scheduler_registry = module "scheduler.scheduler_registry"
+    scheduler-scheduler_service = module "scheduler.scheduler_service"
+    scheduler-tasks = module "scheduler.tasks"
+    scheduler-tasks-create_timeline_events = module "scheduler.tasks.create_timeline_events"
+    scheduler-tasks-delete_old_checked_shopping_list_items = module "scheduler.tasks.delete_old_checked_shopping_list_items"
+    scheduler-tasks-post_webhooks = module "scheduler.tasks.post_webhooks"
+    scheduler-tasks-purge_expired_share_tokens = module "scheduler.tasks.purge_expired_share_tokens"
+    scheduler-tasks-purge_group_exports = module "scheduler.tasks.purge_group_exports"
+    scheduler-tasks-purge_password_reset = module "scheduler.tasks.purge_password_reset"
+    scheduler-tasks-purge_registration = module "scheduler.tasks.purge_registration"
+    scheduler-tasks-reset_locked_users = module "scheduler.tasks.reset_locked_users"
+    scraper-cleaner = module "scraper.cleaner"
+    scraper-recipe_bulk_scraper = module "scraper.recipe_bulk_scraper"
+    scraper-recipe_scraper = module "scraper.recipe_scraper"
+    scraper-scraped_extras = module "scraper.scraped_extras"
+    scraper-scraper = module "scraper.scraper"
+    scraper-scraper_strategies = module "scraper.scraper_strategies"
+    seeder-seeder_service = module "seeder.seeder_service"
+    urls = module "urls"
+    urls-url_constructors = module "urls.url_constructors"
+    user_services-password_reset_service = module "user_services.password_reset_service"
+    user_services-registration_service = module "user_services.registration_service"
+    user_services-user_service = module "user_services.user_service"
+  }
+
+  // Internal imports within mealie.services
+  mealie.backend.services.backups_v2-alchemy_exporter -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.backups_v2-backup_v2 -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.backups_v2-backup_v2 -[imports]-> mealie.backend.services.backups_v2-alchemy_exporter
+  mealie.backend.services.backups_v2-backup_v2 -[imports]-> mealie.backend.services.backups_v2-backup_file
+  mealie.backend.services.email -[imports]-> mealie.backend.services.email-email_service
+  mealie.backend.services.email-email_senders -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.email-email_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.email-email_service -[imports]-> mealie.backend.services.email-email_senders
+  mealie.backend.services.event_bus_service-event_bus_listeners -[imports]-> mealie.backend.services.event_bus_service-event_types
+  mealie.backend.services.event_bus_service-event_bus_listeners -[imports]-> mealie.backend.services.event_bus_service-publisher
+  mealie.backend.services.event_bus_service-event_bus_service -[imports]-> mealie.backend.services.event_bus_service-event_bus_listeners
+  mealie.backend.services.event_bus_service-event_bus_service -[imports]-> mealie.backend.services.event_bus_service-event_types
+  mealie.backend.services.event_bus_service-publisher -[imports]-> mealie.backend.services.event_bus_service-event_types
+  mealie.backend.services.exporter -[imports]-> mealie.backend.services.exporter-exporter
+  mealie.backend.services.exporter -[imports]-> mealie.backend.services.exporter-recipe_exporter
+  mealie.backend.services.exporter-_abc_exporter -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.exporter-exporter -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.exporter-exporter -[imports]-> mealie.backend.services.exporter-_abc_exporter
+  mealie.backend.services.exporter-recipe_exporter -[imports]-> mealie.backend.services.exporter-_abc_exporter
+  mealie.backend.services.group_services-group_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.group_services-group_service -[imports]-> mealie.backend.services.household_services-household_service
+  mealie.backend.services.household_services-household_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.household_services-shopping_lists -[imports]-> mealie.backend.services.parser_services-_base
+  mealie.backend.services.household_services-shopping_lists -[imports]-> mealie.backend.services.parser_services-parser_utils
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-chowdown
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-cookn
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-copymethat
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-mealie_alpha
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-myrecipebox
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-nextcloud
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-paprika
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-plantoeat
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-recipekeeper
+  mealie.backend.services.migrations -[imports]-> mealie.backend.services.migrations-tandoor
+  mealie.backend.services.migrations-_migration_base -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.migrations-_migration_base -[imports]-> mealie.backend.services.migrations-utils-database_helpers
+  mealie.backend.services.migrations-_migration_base -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-_migration_base -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-_migration_base -[imports]-> mealie.backend.services.recipe-recipe_service
+  mealie.backend.services.migrations-_migration_base -[imports]-> mealie.backend.services.scraper-cleaner
+  mealie.backend.services.migrations-chowdown -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-chowdown -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-chowdown -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-cookn -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-cookn -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-cookn -[imports]-> mealie.backend.services.parser_services-_base
+  mealie.backend.services.migrations-cookn -[imports]-> mealie.backend.services.parser_services-parser_utils-string_utils
+  mealie.backend.services.migrations-copymethat -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-copymethat -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-copymethat -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-mealie_alpha -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-mealie_alpha -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-mealie_alpha -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-myrecipebox -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-myrecipebox -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-myrecipebox -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-myrecipebox -[imports]-> mealie.backend.services.scraper-cleaner
+  mealie.backend.services.migrations-nextcloud -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-nextcloud -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-nextcloud -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-paprika -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-paprika -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-plantoeat -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-plantoeat -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-plantoeat -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-plantoeat -[imports]-> mealie.backend.services.scraper-cleaner
+  mealie.backend.services.migrations-recipekeeper -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-recipekeeper -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-recipekeeper -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-recipekeeper -[imports]-> mealie.backend.services.scraper-cleaner
+  mealie.backend.services.migrations-tandoor -[imports]-> mealie.backend.services.migrations-_migration_base
+  mealie.backend.services.migrations-tandoor -[imports]-> mealie.backend.services.migrations-utils-migration_alias
+  mealie.backend.services.migrations-tandoor -[imports]-> mealie.backend.services.migrations-utils-migration_helpers
+  mealie.backend.services.migrations-utils-migration_helpers -[imports]-> mealie.backend.services.recipe-recipe_data_service
+  mealie.backend.services.openai -[imports]-> mealie.backend.services.openai-openai
+  mealie.backend.services.openai-openai -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.parser_services -[imports]-> mealie.backend.services.parser_services-ingredient_parser
+  mealie.backend.services.parser_services-brute -[imports]-> mealie.backend.services.parser_services-brute-process
+  mealie.backend.services.parser_services-brute-process -[imports]-> mealie.backend.services.parser_services-parser_utils
+  mealie.backend.services.parser_services-ingredient_parser -[imports]-> mealie.backend.services.parser_services-_base
+  mealie.backend.services.parser_services-ingredient_parser -[imports]-> mealie.backend.services.parser_services-brute
+  mealie.backend.services.parser_services-ingredient_parser -[imports]-> mealie.backend.services.parser_services-openai
+  mealie.backend.services.parser_services-ingredient_parser -[imports]-> mealie.backend.services.parser_services-parser_utils
+  mealie.backend.services.parser_services-openai -[imports]-> mealie.backend.services.parser_services-openai-parser
+  mealie.backend.services.parser_services-openai-parser -[imports]-> mealie.backend.services.openai
+  mealie.backend.services.parser_services-openai-parser -[imports]-> mealie.backend.services.parser_services-_base
+  mealie.backend.services.parser_services-openai-parser -[imports]-> mealie.backend.services.parser_services-parser_utils
+  mealie.backend.services.parser_services-parser_utils -[imports]-> mealie.backend.services.parser_services-parser_utils-string_utils
+  mealie.backend.services.parser_services-parser_utils -[imports]-> mealie.backend.services.parser_services-parser_utils-unit_utils
+  mealie.backend.services.query_filter-builder -[imports]-> mealie.backend.services.query_filter-keywords
+  mealie.backend.services.query_filter-builder -[imports]-> mealie.backend.services.query_filter-operators
+  mealie.backend.services.recipe-recipe_bulk_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.recipe-recipe_bulk_service -[imports]-> mealie.backend.services.exporter
+  mealie.backend.services.recipe-recipe_data_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.recipe-recipe_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.recipe-recipe_service -[imports]-> mealie.backend.services.household_services-household_service
+  mealie.backend.services.recipe-recipe_service -[imports]-> mealie.backend.services.openai
+  mealie.backend.services.recipe-recipe_service -[imports]-> mealie.backend.services.recipe-recipe_data_service
+  mealie.backend.services.recipe-recipe_service -[imports]-> mealie.backend.services.recipe-template_service
+  mealie.backend.services.recipe-recipe_service -[imports]-> mealie.backend.services.scraper-cleaner
+  mealie.backend.services.recipe-template_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.scheduler -[imports]-> mealie.backend.services.scheduler-scheduler_registry
+  mealie.backend.services.scheduler -[imports]-> mealie.backend.services.scheduler-scheduler_service
+  mealie.backend.services.scheduler-scheduler_service -[imports]-> mealie.backend.services.scheduler-runner
+  mealie.backend.services.scheduler-scheduler_service -[imports]-> mealie.backend.services.scheduler-scheduler_registry
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-create_timeline_events
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-post_webhooks
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-purge_expired_share_tokens
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-purge_group_exports
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-purge_password_reset
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-purge_registration
+  mealie.backend.services.scheduler-tasks -[imports]-> mealie.backend.services.scheduler-tasks-reset_locked_users
+  mealie.backend.services.scheduler-tasks-create_timeline_events -[imports]-> mealie.backend.services.event_bus_service-event_bus_service
+  mealie.backend.services.scheduler-tasks-create_timeline_events -[imports]-> mealie.backend.services.event_bus_service-event_types
+  mealie.backend.services.scheduler-tasks-create_timeline_events -[imports]-> mealie.backend.services.household_services-household_service
+  mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items -[imports]-> mealie.backend.services.event_bus_service-event_bus_service
+  mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items -[imports]-> mealie.backend.services.event_bus_service-event_types
+  mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items -[imports]-> mealie.backend.services.household_services-shopping_lists
+  mealie.backend.services.scheduler-tasks-post_webhooks -[imports]-> mealie.backend.services.event_bus_service-event_bus_listeners
+  mealie.backend.services.scheduler-tasks-post_webhooks -[imports]-> mealie.backend.services.event_bus_service-event_bus_service
+  mealie.backend.services.scheduler-tasks-post_webhooks -[imports]-> mealie.backend.services.event_bus_service-event_types
+  mealie.backend.services.scheduler-tasks-reset_locked_users -[imports]-> mealie.backend.services.user_services-user_service
+  mealie.backend.services.scraper-cleaner -[imports]-> mealie.backend.services.parser_services-parser_utils
+  mealie.backend.services.scraper-recipe_bulk_scraper -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.scraper-recipe_bulk_scraper -[imports]-> mealie.backend.services.recipe-recipe_service
+  mealie.backend.services.scraper-recipe_bulk_scraper -[imports]-> mealie.backend.services.scraper-scraper
+  mealie.backend.services.scraper-recipe_scraper -[imports]-> mealie.backend.services.scraper-cleaner
+  mealie.backend.services.scraper-recipe_scraper -[imports]-> mealie.backend.services.scraper-scraped_extras
+  mealie.backend.services.scraper-recipe_scraper -[imports]-> mealie.backend.services.scraper-scraper_strategies
+  mealie.backend.services.scraper-scraper -[imports]-> mealie.backend.services.recipe-recipe_data_service
+  mealie.backend.services.scraper-scraper -[imports]-> mealie.backend.services.scraper-recipe_scraper
+  mealie.backend.services.scraper-scraper -[imports]-> mealie.backend.services.scraper-scraped_extras
+  mealie.backend.services.scraper-scraper_strategies -[imports]-> mealie.backend.services.openai
+  mealie.backend.services.scraper-scraper_strategies -[imports]-> mealie.backend.services.scraper-cleaner
+  mealie.backend.services.scraper-scraper_strategies -[imports]-> mealie.backend.services.scraper-scraped_extras
+  mealie.backend.services.seeder-seeder_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.urls -[imports]-> mealie.backend.services.urls-url_constructors
+  mealie.backend.services.user_services-password_reset_service -[imports]-> mealie.backend.services._base_service
+  mealie.backend.services.user_services-password_reset_service -[imports]-> mealie.backend.services.email
+  mealie.backend.services.user_services-registration_service -[imports]-> mealie.backend.services.group_services-group_service
+  mealie.backend.services.user_services-registration_service -[imports]-> mealie.backend.services.household_services-household_service
+  mealie.backend.services.user_services-registration_service -[imports]-> mealie.backend.services.seeder-seeder_service
+  mealie.backend.services.user_services-user_service -[imports]-> mealie.backend.services._base_service
+
+  // Outbound imports from mealie.services to other packages
+  mealie.backend.services._base_service -> mealie.backend.core
+  mealie.backend.services.backups_v2-alchemy_exporter -> mealie.backend.db
+  mealie.backend.services.backups_v2-backup_v2 -> mealie.backend.core
+  mealie.backend.services.email-email_service -> mealie.backend.core
+  mealie.backend.services.email-email_service -> mealie.backend.lang
+  mealie.backend.services.event_bus_service-event_bus_listeners -> mealie.backend.db
+  mealie.backend.services.event_bus_service-event_bus_listeners -> mealie.backend.repos
+  mealie.backend.services.event_bus_service-event_bus_listeners -> mealie.backend.schema
+  mealie.backend.services.event_bus_service-event_bus_service -> mealie.backend.core
+  mealie.backend.services.event_bus_service-event_bus_service -> mealie.backend.db
+  mealie.backend.services.event_bus_service-event_bus_service -> mealie.backend.repos
+  mealie.backend.services.event_bus_service-event_bus_service -> mealie.backend.schema
+  mealie.backend.services.event_bus_service-event_types -> mealie.backend.schema
+  mealie.backend.services.exporter-_abc_exporter -> mealie.backend.core
+  mealie.backend.services.exporter-_abc_exporter -> mealie.backend.repos
+  mealie.backend.services.exporter-_abc_exporter -> mealie.backend.schema
+  mealie.backend.services.exporter-exporter -> mealie.backend.pkgs
+  mealie.backend.services.exporter-exporter -> mealie.backend.repos
+  mealie.backend.services.exporter-exporter -> mealie.backend.schema
+  mealie.backend.services.exporter-recipe_exporter -> mealie.backend.repos
+  mealie.backend.services.exporter-recipe_exporter -> mealie.backend.schema
+  mealie.backend.services.group_services-group_service -> mealie.backend.core
+  mealie.backend.services.group_services-group_service -> mealie.backend.pkgs
+  mealie.backend.services.group_services-group_service -> mealie.backend.repos
+  mealie.backend.services.group_services-group_service -> mealie.backend.schema
+  mealie.backend.services.group_services-labels_service -> mealie.backend.repos
+  mealie.backend.services.group_services-labels_service -> mealie.backend.schema
+  mealie.backend.services.household_services-household_service -> mealie.backend.core
+  mealie.backend.services.household_services-household_service -> mealie.backend.repos
+  mealie.backend.services.household_services-household_service -> mealie.backend.schema
+  mealie.backend.services.household_services-shopping_lists -> mealie.backend.core
+  mealie.backend.services.household_services-shopping_lists -> mealie.backend.repos
+  mealie.backend.services.household_services-shopping_lists -> mealie.backend.schema
+  mealie.backend.services.migrations-_migration_base -> mealie.backend.core
+  mealie.backend.services.migrations-_migration_base -> mealie.backend.lang
+  mealie.backend.services.migrations-_migration_base -> mealie.backend.repos
+  mealie.backend.services.migrations-_migration_base -> mealie.backend.schema
+  mealie.backend.services.migrations-cookn -> mealie.backend.schema
+  mealie.backend.services.migrations-copymethat -> mealie.backend.schema
+  mealie.backend.services.migrations-mealie_alpha -> mealie.backend.schema
+  mealie.backend.services.migrations-myrecipebox -> mealie.backend.schema
+  mealie.backend.services.migrations-nextcloud -> mealie.backend.schema
+  mealie.backend.services.migrations-paprika -> mealie.backend.schema
+  mealie.backend.services.migrations-plantoeat -> mealie.backend.pkgs
+  mealie.backend.services.migrations-tandoor -> mealie.backend.schema
+  mealie.backend.services.migrations-utils-database_helpers -> mealie.backend.repos
+  mealie.backend.services.migrations-utils-database_helpers -> mealie.backend.schema
+  mealie.backend.services.migrations-utils-migration_helpers -> mealie.backend.core
+  mealie.backend.services.openai-openai -> mealie.backend.core
+  mealie.backend.services.openai-openai -> mealie.backend.pkgs
+  mealie.backend.services.openai-openai -> mealie.backend.schema
+  mealie.backend.services.parser_services-_base -> mealie.backend.db
+  mealie.backend.services.parser_services-_base -> mealie.backend.lang
+  mealie.backend.services.parser_services-_base -> mealie.backend.repos
+  mealie.backend.services.parser_services-_base -> mealie.backend.schema
+  mealie.backend.services.parser_services-ingredient_parser -> mealie.backend.core
+  mealie.backend.services.parser_services-ingredient_parser -> mealie.backend.lang
+  mealie.backend.services.parser_services-ingredient_parser -> mealie.backend.schema
+  mealie.backend.services.parser_services-openai-parser -> mealie.backend.schema
+  mealie.backend.services.parser_services-parser_utils-unit_utils -> mealie.backend.schema
+  mealie.backend.services.query_filter-builder -> mealie.backend.db
+  mealie.backend.services.query_filter-builder -> mealie.backend.schema
+  mealie.backend.services.recipe-recipe_bulk_service -> mealie.backend.core
+  mealie.backend.services.recipe-recipe_bulk_service -> mealie.backend.repos
+  mealie.backend.services.recipe-recipe_bulk_service -> mealie.backend.schema
+  mealie.backend.services.recipe-recipe_data_service -> mealie.backend.pkgs
+  mealie.backend.services.recipe-recipe_data_service -> mealie.backend.schema
+  mealie.backend.services.recipe-recipe_service -> mealie.backend.core
+  mealie.backend.services.recipe-recipe_service -> mealie.backend.lang
+  mealie.backend.services.recipe-recipe_service -> mealie.backend.pkgs
+  mealie.backend.services.recipe-recipe_service -> mealie.backend.repos
+  mealie.backend.services.recipe-recipe_service -> mealie.backend.schema
+  mealie.backend.services.recipe-template_service -> mealie.backend.schema
+  mealie.backend.services.scheduler-scheduler_registry -> mealie.backend.core
+  mealie.backend.services.scheduler-scheduler_service -> mealie.backend.core
+  mealie.backend.services.scheduler-tasks-create_timeline_events -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-create_timeline_events -> mealie.backend.repos
+  mealie.backend.services.scheduler-tasks-create_timeline_events -> mealie.backend.schema
+  mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items -> mealie.backend.repos
+  mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items -> mealie.backend.routes
+  mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items -> mealie.backend.schema
+  mealie.backend.services.scheduler-tasks-post_webhooks -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-post_webhooks -> mealie.backend.repos
+  mealie.backend.services.scheduler-tasks-post_webhooks -> mealie.backend.schema
+  mealie.backend.services.scheduler-tasks-purge_expired_share_tokens -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-purge_expired_share_tokens -> mealie.backend.repos
+  mealie.backend.services.scheduler-tasks-purge_expired_share_tokens -> mealie.backend.schema
+  mealie.backend.services.scheduler-tasks-purge_group_exports -> mealie.backend.core
+  mealie.backend.services.scheduler-tasks-purge_group_exports -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-purge_password_reset -> mealie.backend.core
+  mealie.backend.services.scheduler-tasks-purge_password_reset -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-purge_registration -> mealie.backend.core
+  mealie.backend.services.scheduler-tasks-purge_registration -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-reset_locked_users -> mealie.backend.core
+  mealie.backend.services.scheduler-tasks-reset_locked_users -> mealie.backend.db
+  mealie.backend.services.scheduler-tasks-reset_locked_users -> mealie.backend.repos
+  mealie.backend.services.scraper-cleaner -> mealie.backend.core
+  mealie.backend.services.scraper-cleaner -> mealie.backend.lang
+  mealie.backend.services.scraper-cleaner -> mealie.backend.schema
+  mealie.backend.services.scraper-recipe_bulk_scraper -> mealie.backend.lang
+  mealie.backend.services.scraper-recipe_bulk_scraper -> mealie.backend.repos
+  mealie.backend.services.scraper-recipe_bulk_scraper -> mealie.backend.schema
+  mealie.backend.services.scraper-recipe_scraper -> mealie.backend.core
+  mealie.backend.services.scraper-recipe_scraper -> mealie.backend.lang
+  mealie.backend.services.scraper-recipe_scraper -> mealie.backend.schema
+  mealie.backend.services.scraper-scraped_extras -> mealie.backend.repos
+  mealie.backend.services.scraper-scraped_extras -> mealie.backend.schema
+  mealie.backend.services.scraper-scraper -> mealie.backend.core
+  mealie.backend.services.scraper-scraper -> mealie.backend.lang
+  mealie.backend.services.scraper-scraper -> mealie.backend.pkgs
+  mealie.backend.services.scraper-scraper -> mealie.backend.schema
+  mealie.backend.services.scraper-scraper_strategies -> mealie.backend.core
+  mealie.backend.services.scraper-scraper_strategies -> mealie.backend.lang
+  mealie.backend.services.scraper-scraper_strategies -> mealie.backend.pkgs
+  mealie.backend.services.scraper-scraper_strategies -> mealie.backend.schema
+  mealie.backend.services.seeder-seeder_service -> mealie.backend.repos
+  mealie.backend.services.urls-url_constructors -> mealie.backend.core
+  mealie.backend.services.user_services-password_reset_service -> mealie.backend.core
+  mealie.backend.services.user_services-password_reset_service -> mealie.backend.db
+  mealie.backend.services.user_services-password_reset_service -> mealie.backend.repos
+  mealie.backend.services.user_services-password_reset_service -> mealie.backend.schema
+  mealie.backend.services.user_services-registration_service -> mealie.backend.core
+  mealie.backend.services.user_services-registration_service -> mealie.backend.lang
+  mealie.backend.services.user_services-registration_service -> mealie.backend.repos
+  mealie.backend.services.user_services-registration_service -> mealie.backend.schema
+  mealie.backend.services.user_services-user_service -> mealie.backend.repos
+  mealie.backend.services.user_services-user_service -> mealie.backend.schema
+
+  // Inbound imports from other packages into mealie.services
+  mealie.backend.app-mod -> mealie.backend.services.scheduler
+  mealie.backend.app-mod -> mealie.backend.services.scheduler-tasks
+  mealie.backend.core -> mealie.backend.services.user_services-user_service
+  mealie.backend.db -> mealie.backend.services.group_services-group_service
+  mealie.backend.db -> mealie.backend.services.household_services-household_service
+  mealie.backend.repos -> mealie.backend.services.group_services-labels_service
+  mealie.backend.repos -> mealie.backend.services.query_filter-builder
+  mealie.backend.routes -> mealie.backend.services.backups_v2-backup_v2
+  mealie.backend.routes -> mealie.backend.services.email
+  mealie.backend.routes -> mealie.backend.services.email-email_service
+  mealie.backend.routes -> mealie.backend.services.event_bus_service-event_bus_listeners
+  mealie.backend.routes -> mealie.backend.services.event_bus_service-event_bus_service
+  mealie.backend.routes -> mealie.backend.services.event_bus_service-event_types
+  mealie.backend.routes -> mealie.backend.services.group_services-group_service
+  mealie.backend.routes -> mealie.backend.services.group_services-labels_service
+  mealie.backend.routes -> mealie.backend.services.household_services-household_service
+  mealie.backend.routes -> mealie.backend.services.household_services-shopping_lists
+  mealie.backend.routes -> mealie.backend.services.migrations
+  mealie.backend.routes -> mealie.backend.services.openai
+  mealie.backend.routes -> mealie.backend.services.parser_services
+  mealie.backend.routes -> mealie.backend.services.recipe-recipe_bulk_service
+  mealie.backend.routes -> mealie.backend.services.recipe-recipe_data_service
+  mealie.backend.routes -> mealie.backend.services.recipe-recipe_service
+  mealie.backend.routes -> mealie.backend.services.recipe-template_service
+  mealie.backend.routes -> mealie.backend.services.scheduler-tasks-post_webhooks
+  mealie.backend.routes -> mealie.backend.services.scraper-recipe_bulk_scraper
+  mealie.backend.routes -> mealie.backend.services.scraper-scraped_extras
+  mealie.backend.routes -> mealie.backend.services.scraper-scraper
+  mealie.backend.routes -> mealie.backend.services.scraper-scraper_strategies
+  mealie.backend.routes -> mealie.backend.services.seeder-seeder_service
+  mealie.backend.routes -> mealie.backend.services.urls
+  mealie.backend.routes -> mealie.backend.services.user_services-password_reset_service
+  mealie.backend.routes -> mealie.backend.services.user_services-registration_service
+  mealie.backend.routes -> mealie.backend.services.user_services-user_service
+  mealie.backend.schema -> mealie.backend.services.query_filter-builder
+}
+
+views {
+  view code-services of mealie.backend.services {
+    title "Code — mealie.services"
+    description "Module-level imports within mealie.services (from grimp.dot)"
+
+    group "backups_v2" {
+      include mealie.backend.services.backups_v2-alchemy_exporter, mealie.backend.services.backups_v2-backup_file, mealie.backend.services.backups_v2-backup_v2
+    }
+    group "email" {
+      include mealie.backend.services.email-email_senders, mealie.backend.services.email-email_service
+    }
+    group "event_bus_service" {
+      include mealie.backend.services.event_bus_service-event_bus_listeners, mealie.backend.services.event_bus_service-event_bus_service, mealie.backend.services.event_bus_service-event_types, mealie.backend.services.event_bus_service-publisher
+    }
+    group "exporter" {
+      include mealie.backend.services.exporter-_abc_exporter, mealie.backend.services.exporter-exporter, mealie.backend.services.exporter-recipe_exporter
+    }
+    group "group_services" {
+      include mealie.backend.services.group_services-group_service, mealie.backend.services.group_services-labels_service
+    }
+    group "household_services" {
+      include mealie.backend.services.household_services-household_service, mealie.backend.services.household_services-shopping_lists
+    }
+    group "migrations" {
+      include mealie.backend.services.migrations-_migration_base, mealie.backend.services.migrations-chowdown, mealie.backend.services.migrations-cookn, mealie.backend.services.migrations-copymethat, mealie.backend.services.migrations-mealie_alpha, mealie.backend.services.migrations-myrecipebox, mealie.backend.services.migrations-nextcloud, mealie.backend.services.migrations-paprika, mealie.backend.services.migrations-plantoeat, mealie.backend.services.migrations-recipekeeper, mealie.backend.services.migrations-tandoor, mealie.backend.services.migrations-utils-database_helpers, mealie.backend.services.migrations-utils-migration_alias, mealie.backend.services.migrations-utils-migration_helpers
+    }
+    group "openai" {
+      include mealie.backend.services.openai-openai
+    }
+    group "parser_services" {
+      include mealie.backend.services.parser_services-_base, mealie.backend.services.parser_services-brute, mealie.backend.services.parser_services-brute-process, mealie.backend.services.parser_services-ingredient_parser, mealie.backend.services.parser_services-openai, mealie.backend.services.parser_services-openai-parser, mealie.backend.services.parser_services-parser_utils, mealie.backend.services.parser_services-parser_utils-string_utils, mealie.backend.services.parser_services-parser_utils-unit_utils
+    }
+    group "query_filter" {
+      include mealie.backend.services.query_filter-builder, mealie.backend.services.query_filter-keywords, mealie.backend.services.query_filter-operators
+    }
+    group "recipe" {
+      include mealie.backend.services.recipe-recipe_bulk_service, mealie.backend.services.recipe-recipe_data_service, mealie.backend.services.recipe-recipe_service, mealie.backend.services.recipe-template_service
+    }
+    group "services (root)" {
+      include mealie.backend.services._base_service, mealie.backend.services.email, mealie.backend.services.exporter, mealie.backend.services.migrations, mealie.backend.services.openai, mealie.backend.services.parser_services, mealie.backend.services.scheduler, mealie.backend.services.urls
+    }
+    group "scheduler" {
+      include mealie.backend.services.scheduler-runner, mealie.backend.services.scheduler-scheduler_registry, mealie.backend.services.scheduler-scheduler_service, mealie.backend.services.scheduler-tasks, mealie.backend.services.scheduler-tasks-create_timeline_events, mealie.backend.services.scheduler-tasks-delete_old_checked_shopping_list_items, mealie.backend.services.scheduler-tasks-post_webhooks, mealie.backend.services.scheduler-tasks-purge_expired_share_tokens, mealie.backend.services.scheduler-tasks-purge_group_exports, mealie.backend.services.scheduler-tasks-purge_password_reset, mealie.backend.services.scheduler-tasks-purge_registration, mealie.backend.services.scheduler-tasks-reset_locked_users
+    }
+    group "scraper" {
+      include mealie.backend.services.scraper-cleaner, mealie.backend.services.scraper-recipe_bulk_scraper, mealie.backend.services.scraper-recipe_scraper, mealie.backend.services.scraper-scraped_extras, mealie.backend.services.scraper-scraper, mealie.backend.services.scraper-scraper_strategies
+    }
+    group "seeder" {
+      include mealie.backend.services.seeder-seeder_service
+    }
+    group "urls" {
+      include mealie.backend.services.urls-url_constructors
+    }
+    group "user_services" {
+      include mealie.backend.services.user_services-password_reset_service, mealie.backend.services.user_services-registration_service, mealie.backend.services.user_services-user_service
+    }
+
+    include mealie.backend.services.* -> mealie.backend.services.*
+
+    // Boundary components
+    include mealie.backend.app-mod, mealie.backend.core, mealie.backend.db, mealie.backend.lang, mealie.backend.pkgs, mealie.backend.repos, mealie.backend.routes, mealie.backend.schema
+    include mealie.backend.services.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.services.*
+
+    autoLayout TopBottom
+  }
+}

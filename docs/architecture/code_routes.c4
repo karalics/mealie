@@ -1,0 +1,519 @@
+// Code-level view for mealie.routes
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.routes {
+    _init = module "__init__"
+    _base = module "_base"
+    _base-base_controllers = module "_base.base_controllers"
+    _base-checks = module "_base.checks"
+    _base-controller = module "_base.controller"
+    _base-mixins = module "_base.mixins"
+    _base-routers = module "_base.routers"
+    admin = module "admin"
+    admin-admin_about = module "admin.admin_about"
+    admin-admin_backups = module "admin.admin_backups"
+    admin-admin_debug = module "admin.admin_debug"
+    admin-admin_email = module "admin.admin_email"
+    admin-admin_maintenance = module "admin.admin_maintenance"
+    admin-admin_management_groups = module "admin.admin_management_groups"
+    admin-admin_management_households = module "admin.admin_management_households"
+    admin-admin_management_users = module "admin.admin_management_users"
+    app = module "app"
+    app-app_about = module "app.app_about"
+    auth = module "auth"
+    auth-auth = module "auth.auth"
+    auth-auth_cache = module "auth.auth_cache"
+    comments = module "comments"
+    explore = module "explore"
+    explore-controller_public_cookbooks = module "explore.controller_public_cookbooks"
+    explore-controller_public_foods = module "explore.controller_public_foods"
+    explore-controller_public_households = module "explore.controller_public_households"
+    explore-controller_public_organizers = module "explore.controller_public_organizers"
+    explore-controller_public_recipes = module "explore.controller_public_recipes"
+    groups = module "groups"
+    groups-controller_group_households = module "groups.controller_group_households"
+    groups-controller_group_reports = module "groups.controller_group_reports"
+    groups-controller_group_self_service = module "groups.controller_group_self_service"
+    groups-controller_labels = module "groups.controller_labels"
+    groups-controller_migrations = module "groups.controller_migrations"
+    groups-controller_seeder = module "groups.controller_seeder"
+    handlers = module "handlers"
+    households = module "households"
+    households-controller_cookbooks = module "households.controller_cookbooks"
+    households-controller_group_notifications = module "households.controller_group_notifications"
+    households-controller_group_recipe_actions = module "households.controller_group_recipe_actions"
+    households-controller_household_self_service = module "households.controller_household_self_service"
+    households-controller_invitations = module "households.controller_invitations"
+    households-controller_mealplan = module "households.controller_mealplan"
+    households-controller_mealplan_rules = module "households.controller_mealplan_rules"
+    households-controller_shopping_lists = module "households.controller_shopping_lists"
+    households-controller_webhooks = module "households.controller_webhooks"
+    media = module "media"
+    media-media_recipe = module "media.media_recipe"
+    media-media_user = module "media.media_user"
+    organizers = module "organizers"
+    organizers-controller_categories = module "organizers.controller_categories"
+    organizers-controller_tags = module "organizers.controller_tags"
+    organizers-controller_tools = module "organizers.controller_tools"
+    parser = module "parser"
+    parser-ingredient_parser = module "parser.ingredient_parser"
+    recipe = module "recipe"
+    recipe-_base = module "recipe._base"
+    recipe-bulk_actions = module "recipe.bulk_actions"
+    recipe-comments = module "recipe.comments"
+    recipe-exports = module "recipe.exports"
+    recipe-recipe_crud_routes = module "recipe.recipe_crud_routes"
+    recipe-shared_routes = module "recipe.shared_routes"
+    recipe-timeline_events = module "recipe.timeline_events"
+    shared = module "shared"
+    spa = module "spa"
+    spa-manifest = module "spa.manifest"
+    unit_and_foods = module "unit_and_foods"
+    unit_and_foods-foods = module "unit_and_foods.foods"
+    unit_and_foods-units = module "unit_and_foods.units"
+    users = module "users"
+    users-_helpers = module "users._helpers"
+    users-api_tokens = module "users.api_tokens"
+    users-crud = module "users.crud"
+    users-forgot_password = module "users.forgot_password"
+    users-images = module "users.images"
+    users-ratings = module "users.ratings"
+    users-registration = module "users.registration"
+    utility_routes = module "utility_routes"
+    validators = module "validators"
+    validators-validators = module "validators.validators"
+  }
+
+  // Internal imports within mealie.routes
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.admin
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.app
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.auth
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.comments
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.explore
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.groups
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.households
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.organizers
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.parser
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.recipe
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.shared
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.unit_and_foods
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.users
+  mealie.backend.routes._init -[imports]-> mealie.backend.routes.validators
+  mealie.backend.routes._base -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes._base -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes._base -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes._base-base_controllers -[imports]-> mealie.backend.routes._base-checks
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_about
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_backups
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_debug
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_email
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_maintenance
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_management_groups
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_management_households
+  mealie.backend.routes.admin -[imports]-> mealie.backend.routes.admin-admin_management_users
+  mealie.backend.routes.admin-admin_about -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_about -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_backups -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_backups -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_debug -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_debug -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_email -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_email -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_maintenance -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_maintenance -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_management_groups -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_management_groups -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_management_groups -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.admin-admin_management_households -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_management_households -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_management_households -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.admin-admin_management_users -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.admin-admin_management_users -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.admin-admin_management_users -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.app -[imports]-> mealie.backend.routes.app-app_about
+  mealie.backend.routes.auth -[imports]-> mealie.backend.routes.auth-auth
+  mealie.backend.routes.auth-auth -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.auth-auth -[imports]-> mealie.backend.routes.auth-auth_cache
+  mealie.backend.routes.comments -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.comments -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.comments -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.explore -[imports]-> mealie.backend.routes.explore-controller_public_cookbooks
+  mealie.backend.routes.explore -[imports]-> mealie.backend.routes.explore-controller_public_foods
+  mealie.backend.routes.explore -[imports]-> mealie.backend.routes.explore-controller_public_households
+  mealie.backend.routes.explore -[imports]-> mealie.backend.routes.explore-controller_public_organizers
+  mealie.backend.routes.explore -[imports]-> mealie.backend.routes.explore-controller_public_recipes
+  mealie.backend.routes.explore-controller_public_cookbooks -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.explore-controller_public_cookbooks -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.explore-controller_public_foods -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.explore-controller_public_foods -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.explore-controller_public_households -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.explore-controller_public_households -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.explore-controller_public_organizers -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.explore-controller_public_organizers -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.explore-controller_public_recipes -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.explore-controller_public_recipes -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.explore-controller_public_recipes -[imports]-> mealie.backend.routes.recipe-recipe_crud_routes
+  mealie.backend.routes.groups -[imports]-> mealie.backend.routes.groups-controller_group_households
+  mealie.backend.routes.groups -[imports]-> mealie.backend.routes.groups-controller_group_reports
+  mealie.backend.routes.groups -[imports]-> mealie.backend.routes.groups-controller_group_self_service
+  mealie.backend.routes.groups -[imports]-> mealie.backend.routes.groups-controller_labels
+  mealie.backend.routes.groups -[imports]-> mealie.backend.routes.groups-controller_migrations
+  mealie.backend.routes.groups -[imports]-> mealie.backend.routes.groups-controller_seeder
+  mealie.backend.routes.groups-controller_group_households -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.groups-controller_group_households -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.groups-controller_group_households -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.groups-controller_group_reports -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.groups-controller_group_reports -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.groups-controller_group_reports -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.groups-controller_group_self_service -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.groups-controller_group_self_service -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.groups-controller_group_self_service -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.groups-controller_labels -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.groups-controller_labels -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.groups-controller_labels -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.groups-controller_labels -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.groups-controller_migrations -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.groups-controller_migrations -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.groups-controller_migrations -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.groups-controller_seeder -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.groups-controller_seeder -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_cookbooks
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_group_notifications
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_group_recipe_actions
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_household_self_service
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_invitations
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_mealplan
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_mealplan_rules
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_shopping_lists
+  mealie.backend.routes.households -[imports]-> mealie.backend.routes.households-controller_webhooks
+  mealie.backend.routes.households-controller_cookbooks -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.households-controller_cookbooks -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_cookbooks -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.households-controller_cookbooks -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.households-controller_group_notifications -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.households-controller_group_notifications -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_group_notifications -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.households-controller_group_notifications -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.households-controller_group_recipe_actions -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.households-controller_group_recipe_actions -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_group_recipe_actions -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.households-controller_household_self_service -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.households-controller_household_self_service -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_household_self_service -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.households-controller_invitations -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.households-controller_invitations -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_mealplan -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.households-controller_mealplan -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_mealplan -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.households-controller_mealplan_rules -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.households-controller_mealplan_rules -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_mealplan_rules -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.households-controller_mealplan_rules -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.households-controller_shopping_lists -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.households-controller_shopping_lists -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_shopping_lists -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.households-controller_webhooks -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.households-controller_webhooks -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.households-controller_webhooks -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.media -[imports]-> mealie.backend.routes.media-media_recipe
+  mealie.backend.routes.media -[imports]-> mealie.backend.routes.media-media_user
+  mealie.backend.routes.organizers -[imports]-> mealie.backend.routes.organizers-controller_categories
+  mealie.backend.routes.organizers -[imports]-> mealie.backend.routes.organizers-controller_tags
+  mealie.backend.routes.organizers -[imports]-> mealie.backend.routes.organizers-controller_tools
+  mealie.backend.routes.organizers-controller_categories -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.organizers-controller_categories -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.organizers-controller_categories -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.organizers-controller_tags -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.organizers-controller_tags -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.organizers-controller_tags -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.organizers-controller_tools -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.organizers-controller_tools -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.organizers-controller_tools -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.parser -[imports]-> mealie.backend.routes.parser-ingredient_parser
+  mealie.backend.routes.parser-ingredient_parser -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.parser-ingredient_parser -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.recipe -[imports]-> mealie.backend.routes.recipe-bulk_actions
+  mealie.backend.routes.recipe -[imports]-> mealie.backend.routes.recipe-comments
+  mealie.backend.routes.recipe -[imports]-> mealie.backend.routes.recipe-exports
+  mealie.backend.routes.recipe -[imports]-> mealie.backend.routes.recipe-recipe_crud_routes
+  mealie.backend.routes.recipe -[imports]-> mealie.backend.routes.recipe-shared_routes
+  mealie.backend.routes.recipe -[imports]-> mealie.backend.routes.recipe-timeline_events
+  mealie.backend.routes.recipe-_base -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.recipe-_base -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.recipe-bulk_actions -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.recipe-bulk_actions -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.recipe-comments -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.recipe-comments -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.recipe-comments -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.recipe-exports -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.recipe-exports -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.recipe-exports -[imports]-> mealie.backend.routes.recipe-_base
+  mealie.backend.routes.recipe-recipe_crud_routes -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.recipe-recipe_crud_routes -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.recipe-recipe_crud_routes -[imports]-> mealie.backend.routes.recipe-_base
+  mealie.backend.routes.recipe-timeline_events -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.recipe-timeline_events -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.recipe-timeline_events -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.recipe-timeline_events -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.shared -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.shared -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.shared -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.shared -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.spa -[imports]-> mealie.backend.routes.spa-manifest
+  mealie.backend.routes.unit_and_foods -[imports]-> mealie.backend.routes.unit_and_foods-foods
+  mealie.backend.routes.unit_and_foods -[imports]-> mealie.backend.routes.unit_and_foods-units
+  mealie.backend.routes.unit_and_foods-foods -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.unit_and_foods-foods -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.unit_and_foods-foods -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.unit_and_foods-foods -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.unit_and_foods-units -[imports]-> mealie.backend.routes._base-base_controllers
+  mealie.backend.routes.unit_and_foods-units -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.unit_and_foods-units -[imports]-> mealie.backend.routes._base-mixins
+  mealie.backend.routes.unit_and_foods-units -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.users -[imports]-> mealie.backend.routes.users-api_tokens
+  mealie.backend.routes.users -[imports]-> mealie.backend.routes.users-crud
+  mealie.backend.routes.users -[imports]-> mealie.backend.routes.users-forgot_password
+  mealie.backend.routes.users -[imports]-> mealie.backend.routes.users-images
+  mealie.backend.routes.users -[imports]-> mealie.backend.routes.users-ratings
+  mealie.backend.routes.users -[imports]-> mealie.backend.routes.users-registration
+  mealie.backend.routes.users-api_tokens -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.users-api_tokens -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.users-api_tokens -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.users-crud -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.users-crud -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.users-crud -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.users-crud -[imports]-> mealie.backend.routes.users-_helpers
+  mealie.backend.routes.users-images -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.users-images -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.users-images -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.users-images -[imports]-> mealie.backend.routes.users-_helpers
+  mealie.backend.routes.users-ratings -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.users-ratings -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.users-ratings -[imports]-> mealie.backend.routes._base-routers
+  mealie.backend.routes.users-ratings -[imports]-> mealie.backend.routes.users-_helpers
+  mealie.backend.routes.users-registration -[imports]-> mealie.backend.routes._base
+  mealie.backend.routes.users-registration -[imports]-> mealie.backend.routes._base-controller
+  mealie.backend.routes.validators -[imports]-> mealie.backend.routes.validators-validators
+
+  // Outbound imports from mealie.routes to other packages
+  mealie.backend.routes._base-base_controllers -> mealie.backend.core
+  mealie.backend.routes._base-base_controllers -> mealie.backend.db
+  mealie.backend.routes._base-base_controllers -> mealie.backend.lang
+  mealie.backend.routes._base-base_controllers -> mealie.backend.repos
+  mealie.backend.routes._base-base_controllers -> mealie.backend.schema
+  mealie.backend.routes._base-base_controllers -> mealie.backend.services
+  mealie.backend.routes._base-checks -> mealie.backend.schema
+  mealie.backend.routes._base-mixins -> mealie.backend.repos
+  mealie.backend.routes._base-mixins -> mealie.backend.schema
+  mealie.backend.routes._base-routers -> mealie.backend.core
+  mealie.backend.routes.admin-admin_about -> mealie.backend.core
+  mealie.backend.routes.admin-admin_about -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_backups -> mealie.backend.core
+  mealie.backend.routes.admin-admin_backups -> mealie.backend.pkgs
+  mealie.backend.routes.admin-admin_backups -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_backups -> mealie.backend.services
+  mealie.backend.routes.admin-admin_debug -> mealie.backend.core
+  mealie.backend.routes.admin-admin_debug -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_debug -> mealie.backend.services
+  mealie.backend.routes.admin-admin_email -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_email -> mealie.backend.services
+  mealie.backend.routes.admin-admin_maintenance -> mealie.backend.pkgs
+  mealie.backend.routes.admin-admin_maintenance -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_management_groups -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_management_groups -> mealie.backend.services
+  mealie.backend.routes.admin-admin_management_households -> mealie.backend.db
+  mealie.backend.routes.admin-admin_management_households -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_management_households -> mealie.backend.services
+  mealie.backend.routes.admin-admin_management_users -> mealie.backend.core
+  mealie.backend.routes.admin-admin_management_users -> mealie.backend.schema
+  mealie.backend.routes.admin-admin_management_users -> mealie.backend.services
+  mealie.backend.routes.app-app_about -> mealie.backend.core
+  mealie.backend.routes.app-app_about -> mealie.backend.db
+  mealie.backend.routes.app-app_about -> mealie.backend.repos
+  mealie.backend.routes.app-app_about -> mealie.backend.schema
+  mealie.backend.routes.auth-auth -> mealie.backend.core
+  mealie.backend.routes.auth-auth -> mealie.backend.db
+  mealie.backend.routes.auth-auth -> mealie.backend.lang
+  mealie.backend.routes.auth-auth -> mealie.backend.schema
+  mealie.backend.routes.comments -> mealie.backend.schema
+  mealie.backend.routes.explore-controller_public_cookbooks -> mealie.backend.schema
+  mealie.backend.routes.explore-controller_public_foods -> mealie.backend.schema
+  mealie.backend.routes.explore-controller_public_households -> mealie.backend.schema
+  mealie.backend.routes.explore-controller_public_organizers -> mealie.backend.schema
+  mealie.backend.routes.explore-controller_public_recipes -> mealie.backend.schema
+  mealie.backend.routes.groups-controller_group_households -> mealie.backend.schema
+  mealie.backend.routes.groups-controller_group_reports -> mealie.backend.core
+  mealie.backend.routes.groups-controller_group_reports -> mealie.backend.schema
+  mealie.backend.routes.groups-controller_group_self_service -> mealie.backend.schema
+  mealie.backend.routes.groups-controller_group_self_service -> mealie.backend.services
+  mealie.backend.routes.groups-controller_labels -> mealie.backend.schema
+  mealie.backend.routes.groups-controller_labels -> mealie.backend.services
+  mealie.backend.routes.groups-controller_migrations -> mealie.backend.core
+  mealie.backend.routes.groups-controller_migrations -> mealie.backend.schema
+  mealie.backend.routes.groups-controller_migrations -> mealie.backend.services
+  mealie.backend.routes.groups-controller_seeder -> mealie.backend.schema
+  mealie.backend.routes.groups-controller_seeder -> mealie.backend.services
+  mealie.backend.routes.handlers -> mealie.backend.core
+  mealie.backend.routes.households-controller_cookbooks -> mealie.backend.core
+  mealie.backend.routes.households-controller_cookbooks -> mealie.backend.repos
+  mealie.backend.routes.households-controller_cookbooks -> mealie.backend.schema
+  mealie.backend.routes.households-controller_cookbooks -> mealie.backend.services
+  mealie.backend.routes.households-controller_group_notifications -> mealie.backend.schema
+  mealie.backend.routes.households-controller_group_notifications -> mealie.backend.services
+  mealie.backend.routes.households-controller_group_recipe_actions -> mealie.backend.core
+  mealie.backend.routes.households-controller_group_recipe_actions -> mealie.backend.schema
+  mealie.backend.routes.households-controller_group_recipe_actions -> mealie.backend.services
+  mealie.backend.routes.households-controller_household_self_service -> mealie.backend.schema
+  mealie.backend.routes.households-controller_household_self_service -> mealie.backend.services
+  mealie.backend.routes.households-controller_invitations -> mealie.backend.core
+  mealie.backend.routes.households-controller_invitations -> mealie.backend.schema
+  mealie.backend.routes.households-controller_invitations -> mealie.backend.services
+  mealie.backend.routes.households-controller_mealplan -> mealie.backend.core
+  mealie.backend.routes.households-controller_mealplan -> mealie.backend.repos
+  mealie.backend.routes.households-controller_mealplan -> mealie.backend.schema
+  mealie.backend.routes.households-controller_mealplan -> mealie.backend.services
+  mealie.backend.routes.households-controller_mealplan_rules -> mealie.backend.schema
+  mealie.backend.routes.households-controller_shopping_lists -> mealie.backend.schema
+  mealie.backend.routes.households-controller_shopping_lists -> mealie.backend.services
+  mealie.backend.routes.households-controller_webhooks -> mealie.backend.schema
+  mealie.backend.routes.households-controller_webhooks -> mealie.backend.services
+  mealie.backend.routes.media -> mealie.backend.core
+  mealie.backend.routes.media-media_recipe -> mealie.backend.schema
+  mealie.backend.routes.media-media_user -> mealie.backend.schema
+  mealie.backend.routes.organizers-controller_categories -> mealie.backend.repos
+  mealie.backend.routes.organizers-controller_categories -> mealie.backend.schema
+  mealie.backend.routes.organizers-controller_categories -> mealie.backend.services
+  mealie.backend.routes.organizers-controller_tags -> mealie.backend.schema
+  mealie.backend.routes.organizers-controller_tags -> mealie.backend.services
+  mealie.backend.routes.organizers-controller_tools -> mealie.backend.schema
+  mealie.backend.routes.parser-ingredient_parser -> mealie.backend.schema
+  mealie.backend.routes.parser-ingredient_parser -> mealie.backend.services
+  mealie.backend.routes.recipe-_base -> mealie.backend.db
+  mealie.backend.routes.recipe-_base -> mealie.backend.repos
+  mealie.backend.routes.recipe-_base -> mealie.backend.schema
+  mealie.backend.routes.recipe-_base -> mealie.backend.services
+  mealie.backend.routes.recipe-bulk_actions -> mealie.backend.core
+  mealie.backend.routes.recipe-bulk_actions -> mealie.backend.schema
+  mealie.backend.routes.recipe-bulk_actions -> mealie.backend.services
+  mealie.backend.routes.recipe-comments -> mealie.backend.schema
+  mealie.backend.routes.recipe-exports -> mealie.backend.core
+  mealie.backend.routes.recipe-exports -> mealie.backend.services
+  mealie.backend.routes.recipe-recipe_crud_routes -> mealie.backend.core
+  mealie.backend.routes.recipe-recipe_crud_routes -> mealie.backend.pkgs
+  mealie.backend.routes.recipe-recipe_crud_routes -> mealie.backend.repos
+  mealie.backend.routes.recipe-recipe_crud_routes -> mealie.backend.schema
+  mealie.backend.routes.recipe-recipe_crud_routes -> mealie.backend.services
+  mealie.backend.routes.recipe-shared_routes -> mealie.backend.core
+  mealie.backend.routes.recipe-shared_routes -> mealie.backend.db
+  mealie.backend.routes.recipe-shared_routes -> mealie.backend.repos
+  mealie.backend.routes.recipe-shared_routes -> mealie.backend.schema
+  mealie.backend.routes.recipe-timeline_events -> mealie.backend.repos
+  mealie.backend.routes.recipe-timeline_events -> mealie.backend.schema
+  mealie.backend.routes.recipe-timeline_events -> mealie.backend.services
+  mealie.backend.routes.shared -> mealie.backend.repos
+  mealie.backend.routes.shared -> mealie.backend.schema
+  mealie.backend.routes.spa -> mealie.backend.core
+  mealie.backend.routes.spa -> mealie.backend.db
+  mealie.backend.routes.spa -> mealie.backend.repos
+  mealie.backend.routes.spa -> mealie.backend.schema
+  mealie.backend.routes.spa-manifest -> mealie.backend.core
+  mealie.backend.routes.unit_and_foods-foods -> mealie.backend.schema
+  mealie.backend.routes.unit_and_foods-units -> mealie.backend.schema
+  mealie.backend.routes.users-_helpers -> mealie.backend.schema
+  mealie.backend.routes.users-api_tokens -> mealie.backend.core
+  mealie.backend.routes.users-api_tokens -> mealie.backend.schema
+  mealie.backend.routes.users-crud -> mealie.backend.core
+  mealie.backend.routes.users-crud -> mealie.backend.db
+  mealie.backend.routes.users-crud -> mealie.backend.schema
+  mealie.backend.routes.users-forgot_password -> mealie.backend.db
+  mealie.backend.routes.users-forgot_password -> mealie.backend.schema
+  mealie.backend.routes.users-forgot_password -> mealie.backend.services
+  mealie.backend.routes.users-images -> mealie.backend.core
+  mealie.backend.routes.users-images -> mealie.backend.pkgs
+  mealie.backend.routes.users-images -> mealie.backend.schema
+  mealie.backend.routes.users-ratings -> mealie.backend.repos
+  mealie.backend.routes.users-ratings -> mealie.backend.schema
+  mealie.backend.routes.users-registration -> mealie.backend.core
+  mealie.backend.routes.users-registration -> mealie.backend.repos
+  mealie.backend.routes.users-registration -> mealie.backend.schema
+  mealie.backend.routes.users-registration -> mealie.backend.services
+  mealie.backend.routes.utility_routes -> mealie.backend.core
+  mealie.backend.routes.validators-validators -> mealie.backend.db
+  mealie.backend.routes.validators-validators -> mealie.backend.repos
+  mealie.backend.routes.validators-validators -> mealie.backend.schema
+
+  // Inbound imports from other packages into mealie.routes
+  mealie.backend.app-mod -> mealie.backend.routes._init
+  mealie.backend.app-mod -> mealie.backend.routes.handlers
+  mealie.backend.app-mod -> mealie.backend.routes.media
+  mealie.backend.app-mod -> mealie.backend.routes.spa
+  mealie.backend.app-mod -> mealie.backend.routes.utility_routes
+  mealie.backend.services -> mealie.backend.routes.households-controller_shopping_lists
+}
+
+views {
+  view code-routes of mealie.backend.routes {
+    title "Code — mealie.routes"
+    description "Module-level imports within mealie.routes (from grimp.dot)"
+
+    group "_base" {
+      include mealie.backend.routes._base-base_controllers, mealie.backend.routes._base-checks, mealie.backend.routes._base-controller, mealie.backend.routes._base-mixins, mealie.backend.routes._base-routers
+    }
+    group "admin" {
+      include mealie.backend.routes.admin-admin_about, mealie.backend.routes.admin-admin_backups, mealie.backend.routes.admin-admin_debug, mealie.backend.routes.admin-admin_email, mealie.backend.routes.admin-admin_maintenance, mealie.backend.routes.admin-admin_management_groups, mealie.backend.routes.admin-admin_management_households, mealie.backend.routes.admin-admin_management_users
+    }
+    group "app" {
+      include mealie.backend.routes.app-app_about
+    }
+    group "auth" {
+      include mealie.backend.routes.auth-auth, mealie.backend.routes.auth-auth_cache
+    }
+    group "explore" {
+      include mealie.backend.routes.explore-controller_public_cookbooks, mealie.backend.routes.explore-controller_public_foods, mealie.backend.routes.explore-controller_public_households, mealie.backend.routes.explore-controller_public_organizers, mealie.backend.routes.explore-controller_public_recipes
+    }
+    group "groups" {
+      include mealie.backend.routes.groups-controller_group_households, mealie.backend.routes.groups-controller_group_reports, mealie.backend.routes.groups-controller_group_self_service, mealie.backend.routes.groups-controller_labels, mealie.backend.routes.groups-controller_migrations, mealie.backend.routes.groups-controller_seeder
+    }
+    group "households" {
+      include mealie.backend.routes.households-controller_cookbooks, mealie.backend.routes.households-controller_group_notifications, mealie.backend.routes.households-controller_group_recipe_actions, mealie.backend.routes.households-controller_household_self_service, mealie.backend.routes.households-controller_invitations, mealie.backend.routes.households-controller_mealplan, mealie.backend.routes.households-controller_mealplan_rules, mealie.backend.routes.households-controller_shopping_lists, mealie.backend.routes.households-controller_webhooks
+    }
+    group "media" {
+      include mealie.backend.routes.media-media_recipe, mealie.backend.routes.media-media_user
+    }
+    group "organizers" {
+      include mealie.backend.routes.organizers-controller_categories, mealie.backend.routes.organizers-controller_tags, mealie.backend.routes.organizers-controller_tools
+    }
+    group "parser" {
+      include mealie.backend.routes.parser-ingredient_parser
+    }
+    group "recipe" {
+      include mealie.backend.routes.recipe-_base, mealie.backend.routes.recipe-bulk_actions, mealie.backend.routes.recipe-comments, mealie.backend.routes.recipe-exports, mealie.backend.routes.recipe-recipe_crud_routes, mealie.backend.routes.recipe-shared_routes, mealie.backend.routes.recipe-timeline_events
+    }
+    group "routes (root)" {
+      include mealie.backend.routes._init, mealie.backend.routes._base, mealie.backend.routes.admin, mealie.backend.routes.app, mealie.backend.routes.auth, mealie.backend.routes.comments, mealie.backend.routes.explore, mealie.backend.routes.groups, mealie.backend.routes.handlers, mealie.backend.routes.households, mealie.backend.routes.media, mealie.backend.routes.organizers, mealie.backend.routes.parser, mealie.backend.routes.recipe, mealie.backend.routes.shared, mealie.backend.routes.spa, mealie.backend.routes.unit_and_foods, mealie.backend.routes.users, mealie.backend.routes.utility_routes, mealie.backend.routes.validators
+    }
+    group "spa" {
+      include mealie.backend.routes.spa-manifest
+    }
+    group "unit_and_foods" {
+      include mealie.backend.routes.unit_and_foods-foods, mealie.backend.routes.unit_and_foods-units
+    }
+    group "users" {
+      include mealie.backend.routes.users-_helpers, mealie.backend.routes.users-api_tokens, mealie.backend.routes.users-crud, mealie.backend.routes.users-forgot_password, mealie.backend.routes.users-images, mealie.backend.routes.users-ratings, mealie.backend.routes.users-registration
+    }
+    group "validators" {
+      include mealie.backend.routes.validators-validators
+    }
+
+    include mealie.backend.routes.* -> mealie.backend.routes.*
+
+    // Boundary components
+    include mealie.backend.app-mod, mealie.backend.core, mealie.backend.db, mealie.backend.lang, mealie.backend.pkgs, mealie.backend.repos, mealie.backend.schema, mealie.backend.services
+    include mealie.backend.routes.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.routes.*
+
+    autoLayout TopBottom
+  }
+}

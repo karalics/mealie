@@ -1,0 +1,471 @@
+// Code-level view for mealie.schema
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.schema {
+    _mealie = module "_mealie"
+    _mealie-datetime_parse = module "_mealie.datetime_parse"
+    _mealie-mealie_model = module "_mealie.mealie_model"
+    _mealie-types = module "_mealie.types"
+    _mealie-validators = module "_mealie.validators"
+    admin = module "admin"
+    admin-about = module "admin.about"
+    admin-backup = module "admin.backup"
+    admin-debug = module "admin.debug"
+    admin-email = module "admin.email"
+    admin-maintenance = module "admin.maintenance"
+    admin-migration = module "admin.migration"
+    admin-restore = module "admin.restore"
+    analytics = module "analytics"
+    analytics-analytics = module "analytics.analytics"
+    cookbook = module "cookbook"
+    cookbook-cookbook = module "cookbook.cookbook"
+    group = module "group"
+    group-group = module "group.group"
+    group-group_exports = module "group.group_exports"
+    group-group_migration = module "group.group_migration"
+    group-group_preferences = module "group.group_preferences"
+    group-group_seeder = module "group.group_seeder"
+    group-group_statistics = module "group.group_statistics"
+    household = module "household"
+    household-group_events = module "household.group_events"
+    household-group_recipe_action = module "household.group_recipe_action"
+    household-group_shopping_list = module "household.group_shopping_list"
+    household-household = module "household.household"
+    household-household_permissions = module "household.household_permissions"
+    household-household_preferences = module "household.household_preferences"
+    household-household_statistics = module "household.household_statistics"
+    household-invite_token = module "household.invite_token"
+    household-webhook = module "household.webhook"
+    labels = module "labels"
+    labels-multi_purpose_label = module "labels.multi_purpose_label"
+    make_dependable = module "make_dependable"
+    mapper = module "mapper"
+    meal_plan = module "meal_plan"
+    meal_plan-new_meal = module "meal_plan.new_meal"
+    meal_plan-plan_rules = module "meal_plan.plan_rules"
+    meal_plan-shopping_list = module "meal_plan.shopping_list"
+    openai = module "openai"
+    openai-_base = module "openai._base"
+    openai-general = module "openai.general"
+    openai-recipe = module "openai.recipe"
+    openai-recipe_ingredient = module "openai.recipe_ingredient"
+    recipe = module "recipe"
+    recipe-recipe = module "recipe.recipe"
+    recipe-recipe_asset = module "recipe.recipe_asset"
+    recipe-recipe_bulk_actions = module "recipe.recipe_bulk_actions"
+    recipe-recipe_category = module "recipe.recipe_category"
+    recipe-recipe_comments = module "recipe.recipe_comments"
+    recipe-recipe_image_types = module "recipe.recipe_image_types"
+    recipe-recipe_ingredient = module "recipe.recipe_ingredient"
+    recipe-recipe_notes = module "recipe.recipe_notes"
+    recipe-recipe_nutrition = module "recipe.recipe_nutrition"
+    recipe-recipe_scraper = module "recipe.recipe_scraper"
+    recipe-recipe_settings = module "recipe.recipe_settings"
+    recipe-recipe_share_token = module "recipe.recipe_share_token"
+    recipe-recipe_step = module "recipe.recipe_step"
+    recipe-recipe_suggestion = module "recipe.recipe_suggestion"
+    recipe-recipe_timeline_events = module "recipe.recipe_timeline_events"
+    recipe-recipe_tool = module "recipe.recipe_tool"
+    recipe-request_helpers = module "recipe.request_helpers"
+    reports = module "reports"
+    reports-reports = module "reports.reports"
+    response = module "response"
+    response-pagination = module "response.pagination"
+    response-query_search = module "response.query_search"
+    response-responses = module "response.responses"
+    response-validation = module "response.validation"
+    static = module "static"
+    static-recipe_keys = module "static.recipe_keys"
+    user = module "user"
+    user-auth = module "user.auth"
+    user-registration = module "user.registration"
+    user-user = module "user.user"
+    user-user_passwords = module "user.user_passwords"
+  }
+
+  // Internal imports within mealie.schema
+  mealie.backend.schema._mealie -[imports]-> mealie.backend.schema._mealie-datetime_parse
+  mealie.backend.schema._mealie -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.admin -[imports]-> mealie.backend.schema.admin-about
+  mealie.backend.schema.admin -[imports]-> mealie.backend.schema.admin-backup
+  mealie.backend.schema.admin -[imports]-> mealie.backend.schema.admin-debug
+  mealie.backend.schema.admin -[imports]-> mealie.backend.schema.admin-email
+  mealie.backend.schema.admin -[imports]-> mealie.backend.schema.admin-maintenance
+  mealie.backend.schema.admin -[imports]-> mealie.backend.schema.admin-migration
+  mealie.backend.schema.admin -[imports]-> mealie.backend.schema.admin-restore
+  mealie.backend.schema.admin-about -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.admin-debug -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.admin-email -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.admin-maintenance -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.admin-migration -[imports]-> mealie.backend.schema.admin-restore
+  mealie.backend.schema.analytics -[imports]-> mealie.backend.schema.analytics-analytics
+  mealie.backend.schema.analytics-analytics -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.cookbook -[imports]-> mealie.backend.schema.cookbook-cookbook
+  mealie.backend.schema.cookbook-cookbook -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.cookbook-cookbook -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.group -[imports]-> mealie.backend.schema.group-group
+  mealie.backend.schema.group -[imports]-> mealie.backend.schema.group-group_exports
+  mealie.backend.schema.group -[imports]-> mealie.backend.schema.group-group_migration
+  mealie.backend.schema.group -[imports]-> mealie.backend.schema.group-group_preferences
+  mealie.backend.schema.group -[imports]-> mealie.backend.schema.group-group_seeder
+  mealie.backend.schema.group -[imports]-> mealie.backend.schema.group-group_statistics
+  mealie.backend.schema.group-group -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.group-group -[imports]-> mealie.backend.schema.group-group_preferences
+  mealie.backend.schema.group-group_exports -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.group-group_migration -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.group-group_preferences -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.group-group_seeder -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.group-group_seeder -[imports]-> mealie.backend.schema._mealie-validators
+  mealie.backend.schema.group-group_statistics -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-group_events
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-group_recipe_action
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-group_shopping_list
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-household
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-household_permissions
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-household_preferences
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-household_statistics
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-invite_token
+  mealie.backend.schema.household -[imports]-> mealie.backend.schema.household-webhook
+  mealie.backend.schema.household-group_events -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household-group_events -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.household-group_recipe_action -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household-group_recipe_action -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.household-group_shopping_list -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household-group_shopping_list -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.household-group_shopping_list -[imports]-> mealie.backend.schema._mealie-types
+  mealie.backend.schema.household-group_shopping_list -[imports]-> mealie.backend.schema.labels-multi_purpose_label
+  mealie.backend.schema.household-group_shopping_list -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.household-group_shopping_list -[imports]-> mealie.backend.schema.recipe-recipe_ingredient
+  mealie.backend.schema.household-group_shopping_list -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.household-household -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.household-household -[imports]-> mealie.backend.schema.household-household_preferences
+  mealie.backend.schema.household-household -[imports]-> mealie.backend.schema.household-webhook
+  mealie.backend.schema.household-household -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.household-household_permissions -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household-household_preferences -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household-household_statistics -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.household-invite_token -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household-webhook -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.household-webhook -[imports]-> mealie.backend.schema._mealie-datetime_parse
+  mealie.backend.schema.household-webhook -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.labels -[imports]-> mealie.backend.schema.labels-multi_purpose_label
+  mealie.backend.schema.labels-multi_purpose_label -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.labels-multi_purpose_label -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.meal_plan -[imports]-> mealie.backend.schema.meal_plan-new_meal
+  mealie.backend.schema.meal_plan -[imports]-> mealie.backend.schema.meal_plan-plan_rules
+  mealie.backend.schema.meal_plan -[imports]-> mealie.backend.schema.meal_plan-shopping_list
+  mealie.backend.schema.meal_plan-new_meal -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.meal_plan-new_meal -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.meal_plan-new_meal -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.meal_plan-plan_rules -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.meal_plan-plan_rules -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.meal_plan-shopping_list -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.openai -[imports]-> mealie.backend.schema.openai-general
+  mealie.backend.schema.openai -[imports]-> mealie.backend.schema.openai-recipe
+  mealie.backend.schema.openai -[imports]-> mealie.backend.schema.openai-recipe_ingredient
+  mealie.backend.schema.openai-general -[imports]-> mealie.backend.schema.openai-_base
+  mealie.backend.schema.openai-recipe -[imports]-> mealie.backend.schema.openai-_base
+  mealie.backend.schema.openai-recipe_ingredient -[imports]-> mealie.backend.schema.openai-_base
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_asset
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_bulk_actions
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_category
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_comments
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_image_types
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_ingredient
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_notes
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_nutrition
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_scraper
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_settings
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_share_token
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_step
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_suggestion
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_timeline_events
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-recipe_tool
+  mealie.backend.schema.recipe -[imports]-> mealie.backend.schema.recipe-request_helpers
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.recipe-recipe_asset
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.recipe-recipe_comments
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.recipe-recipe_ingredient
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.recipe-recipe_notes
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.recipe-recipe_nutrition
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.recipe-recipe_settings
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.recipe-recipe_step
+  mealie.backend.schema.recipe-recipe -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.recipe-recipe_asset -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_bulk_actions -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_bulk_actions -[imports]-> mealie.backend.schema.recipe-recipe_category
+  mealie.backend.schema.recipe-recipe_bulk_actions -[imports]-> mealie.backend.schema.recipe-recipe_settings
+  mealie.backend.schema.recipe-recipe_category -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_category -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.recipe-recipe_comments -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_comments -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.recipe-recipe_comments -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.recipe-recipe_ingredient -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_ingredient -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.recipe-recipe_ingredient -[imports]-> mealie.backend.schema._mealie-types
+  mealie.backend.schema.recipe-recipe_ingredient -[imports]-> mealie.backend.schema.labels-multi_purpose_label
+  mealie.backend.schema.recipe-recipe_ingredient -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.recipe-recipe_ingredient -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.recipe-recipe_nutrition -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_scraper -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.recipe-recipe_settings -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_share_token -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_share_token -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.recipe-recipe_step -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_suggestion -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.recipe-recipe_suggestion -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.recipe-recipe_suggestion -[imports]-> mealie.backend.schema.recipe-recipe_ingredient
+  mealie.backend.schema.recipe-recipe_suggestion -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.recipe-recipe_timeline_events -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_timeline_events -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.recipe-recipe_timeline_events -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.recipe-recipe_timeline_events -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.recipe-recipe_tool -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.recipe-recipe_tool -[imports]-> mealie.backend.schema.recipe-recipe
+  mealie.backend.schema.recipe-request_helpers -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.reports -[imports]-> mealie.backend.schema.reports-reports
+  mealie.backend.schema.reports-reports -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.response -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.response -[imports]-> mealie.backend.schema.response-query_search
+  mealie.backend.schema.response -[imports]-> mealie.backend.schema.response-responses
+  mealie.backend.schema.response -[imports]-> mealie.backend.schema.response-validation
+  mealie.backend.schema.response-pagination -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.response-query_search -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.response-responses -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.static -[imports]-> mealie.backend.schema.static-recipe_keys
+  mealie.backend.schema.user -[imports]-> mealie.backend.schema.user-auth
+  mealie.backend.schema.user -[imports]-> mealie.backend.schema.user-registration
+  mealie.backend.schema.user -[imports]-> mealie.backend.schema.user-user
+  mealie.backend.schema.user -[imports]-> mealie.backend.schema.user-user_passwords
+  mealie.backend.schema.user-auth -[imports]-> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.schema.user-registration -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.user-registration -[imports]-> mealie.backend.schema._mealie-validators
+  mealie.backend.schema.user-user -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.user-user -[imports]-> mealie.backend.schema.group-group_preferences
+  mealie.backend.schema.user-user -[imports]-> mealie.backend.schema.household-webhook
+  mealie.backend.schema.user-user -[imports]-> mealie.backend.schema.recipe
+  mealie.backend.schema.user-user -[imports]-> mealie.backend.schema.response-pagination
+  mealie.backend.schema.user-user_passwords -[imports]-> mealie.backend.schema._mealie
+  mealie.backend.schema.user-user_passwords -[imports]-> mealie.backend.schema.user-user
+
+  // Outbound imports from mealie.schema to other packages
+  mealie.backend.schema._mealie-mealie_model -> mealie.backend.db
+  mealie.backend.schema.cookbook-cookbook -> mealie.backend.core
+  mealie.backend.schema.cookbook-cookbook -> mealie.backend.db
+  mealie.backend.schema.cookbook-cookbook -> mealie.backend.services
+  mealie.backend.schema.group-group_statistics -> mealie.backend.pkgs
+  mealie.backend.schema.household-group_events -> mealie.backend.db
+  mealie.backend.schema.household-group_shopping_list -> mealie.backend.db
+  mealie.backend.schema.household-household -> mealie.backend.db
+  mealie.backend.schema.household-household_preferences -> mealie.backend.db
+  mealie.backend.schema.meal_plan-new_meal -> mealie.backend.db
+  mealie.backend.schema.meal_plan-plan_rules -> mealie.backend.core
+  mealie.backend.schema.meal_plan-plan_rules -> mealie.backend.db
+  mealie.backend.schema.meal_plan-plan_rules -> mealie.backend.services
+  mealie.backend.schema.openai-_base -> mealie.backend.core
+  mealie.backend.schema.recipe-recipe -> mealie.backend.core
+  mealie.backend.schema.recipe-recipe -> mealie.backend.db
+  mealie.backend.schema.recipe-recipe_category -> mealie.backend.db
+  mealie.backend.schema.recipe-recipe_comments -> mealie.backend.db
+  mealie.backend.schema.recipe-recipe_ingredient -> mealie.backend.db
+  mealie.backend.schema.recipe-recipe_ingredient -> mealie.backend.lang
+  mealie.backend.schema.recipe-recipe_share_token -> mealie.backend.db
+  mealie.backend.schema.recipe-recipe_timeline_events -> mealie.backend.core
+  mealie.backend.schema.recipe-recipe_timeline_events -> mealie.backend.db
+  mealie.backend.schema.recipe-recipe_tool -> mealie.backend.db
+  mealie.backend.schema.reports-reports -> mealie.backend.db
+  mealie.backend.schema.response-query_search -> mealie.backend.db
+  mealie.backend.schema.user-user -> mealie.backend.core
+  mealie.backend.schema.user-user -> mealie.backend.db
+  mealie.backend.schema.user-user_passwords -> mealie.backend.db
+
+  // Inbound imports from other packages into mealie.schema
+  mealie.backend.core -> mealie.backend.schema.user
+  mealie.backend.core -> mealie.backend.schema.user-auth
+  mealie.backend.core -> mealie.backend.schema.user-user
+  mealie.backend.db -> mealie.backend.schema.household-household
+  mealie.backend.db -> mealie.backend.schema.user-user
+  mealie.backend.repos -> mealie.backend.schema._mealie
+  mealie.backend.repos -> mealie.backend.schema.cookbook-cookbook
+  mealie.backend.repos -> mealie.backend.schema.group-group_exports
+  mealie.backend.repos -> mealie.backend.schema.group-group_preferences
+  mealie.backend.repos -> mealie.backend.schema.household
+  mealie.backend.repos -> mealie.backend.schema.household-group_events
+  mealie.backend.repos -> mealie.backend.schema.household-group_recipe_action
+  mealie.backend.repos -> mealie.backend.schema.household-group_shopping_list
+  mealie.backend.repos -> mealie.backend.schema.household-household
+  mealie.backend.repos -> mealie.backend.schema.household-household_preferences
+  mealie.backend.repos -> mealie.backend.schema.household-invite_token
+  mealie.backend.repos -> mealie.backend.schema.household-webhook
+  mealie.backend.repos -> mealie.backend.schema.labels
+  mealie.backend.repos -> mealie.backend.schema.meal_plan-new_meal
+  mealie.backend.repos -> mealie.backend.schema.meal_plan-plan_rules
+  mealie.backend.repos -> mealie.backend.schema.recipe
+  mealie.backend.repos -> mealie.backend.schema.recipe-recipe
+  mealie.backend.repos -> mealie.backend.schema.recipe-recipe_category
+  mealie.backend.repos -> mealie.backend.schema.recipe-recipe_ingredient
+  mealie.backend.repos -> mealie.backend.schema.recipe-recipe_share_token
+  mealie.backend.repos -> mealie.backend.schema.recipe-recipe_suggestion
+  mealie.backend.repos -> mealie.backend.schema.recipe-recipe_timeline_events
+  mealie.backend.repos -> mealie.backend.schema.recipe-recipe_tool
+  mealie.backend.repos -> mealie.backend.schema.reports-reports
+  mealie.backend.repos -> mealie.backend.schema.response-pagination
+  mealie.backend.repos -> mealie.backend.schema.response-query_search
+  mealie.backend.repos -> mealie.backend.schema.response-responses
+  mealie.backend.repos -> mealie.backend.schema.user
+  mealie.backend.repos -> mealie.backend.schema.user-user
+  mealie.backend.repos -> mealie.backend.schema.user-user_passwords
+  mealie.backend.routes -> mealie.backend.schema.admin
+  mealie.backend.routes -> mealie.backend.schema.admin-about
+  mealie.backend.routes -> mealie.backend.schema.admin-backup
+  mealie.backend.routes -> mealie.backend.schema.admin-debug
+  mealie.backend.routes -> mealie.backend.schema.admin-email
+  mealie.backend.routes -> mealie.backend.schema.admin-maintenance
+  mealie.backend.routes -> mealie.backend.schema.cookbook
+  mealie.backend.routes -> mealie.backend.schema.cookbook-cookbook
+  mealie.backend.routes -> mealie.backend.schema.group-group
+  mealie.backend.routes -> mealie.backend.schema.group-group_exports
+  mealie.backend.routes -> mealie.backend.schema.group-group_migration
+  mealie.backend.routes -> mealie.backend.schema.group-group_preferences
+  mealie.backend.routes -> mealie.backend.schema.group-group_seeder
+  mealie.backend.routes -> mealie.backend.schema.group-group_statistics
+  mealie.backend.routes -> mealie.backend.schema.household
+  mealie.backend.routes -> mealie.backend.schema.household-group_events
+  mealie.backend.routes -> mealie.backend.schema.household-group_recipe_action
+  mealie.backend.routes -> mealie.backend.schema.household-group_shopping_list
+  mealie.backend.routes -> mealie.backend.schema.household-household
+  mealie.backend.routes -> mealie.backend.schema.household-household_permissions
+  mealie.backend.routes -> mealie.backend.schema.household-household_preferences
+  mealie.backend.routes -> mealie.backend.schema.household-household_statistics
+  mealie.backend.routes -> mealie.backend.schema.household-invite_token
+  mealie.backend.routes -> mealie.backend.schema.household-webhook
+  mealie.backend.routes -> mealie.backend.schema.labels
+  mealie.backend.routes -> mealie.backend.schema.labels-multi_purpose_label
+  mealie.backend.routes -> mealie.backend.schema.make_dependable
+  mealie.backend.routes -> mealie.backend.schema.mapper
+  mealie.backend.routes -> mealie.backend.schema.meal_plan
+  mealie.backend.routes -> mealie.backend.schema.meal_plan-new_meal
+  mealie.backend.routes -> mealie.backend.schema.meal_plan-plan_rules
+  mealie.backend.routes -> mealie.backend.schema.openai-general
+  mealie.backend.routes -> mealie.backend.schema.recipe
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_asset
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_bulk_actions
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_category
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_comments
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_image_types
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_ingredient
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_scraper
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_share_token
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_suggestion
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_timeline_events
+  mealie.backend.routes -> mealie.backend.schema.recipe-recipe_tool
+  mealie.backend.routes -> mealie.backend.schema.recipe-request_helpers
+  mealie.backend.routes -> mealie.backend.schema.reports-reports
+  mealie.backend.routes -> mealie.backend.schema.response
+  mealie.backend.routes -> mealie.backend.schema.response-pagination
+  mealie.backend.routes -> mealie.backend.schema.response-responses
+  mealie.backend.routes -> mealie.backend.schema.user
+  mealie.backend.routes -> mealie.backend.schema.user-auth
+  mealie.backend.routes -> mealie.backend.schema.user-registration
+  mealie.backend.routes -> mealie.backend.schema.user-user
+  mealie.backend.routes -> mealie.backend.schema.user-user_passwords
+  mealie.backend.services -> mealie.backend.schema._mealie-mealie_model
+  mealie.backend.services -> mealie.backend.schema.group-group_exports
+  mealie.backend.services -> mealie.backend.schema.group-group_preferences
+  mealie.backend.services -> mealie.backend.schema.group-group_statistics
+  mealie.backend.services -> mealie.backend.schema.household
+  mealie.backend.services -> mealie.backend.schema.household-group_events
+  mealie.backend.services -> mealie.backend.schema.household-group_shopping_list
+  mealie.backend.services -> mealie.backend.schema.household-household
+  mealie.backend.services -> mealie.backend.schema.household-household_preferences
+  mealie.backend.services -> mealie.backend.schema.household-household_statistics
+  mealie.backend.services -> mealie.backend.schema.household-webhook
+  mealie.backend.services -> mealie.backend.schema.labels-multi_purpose_label
+  mealie.backend.services -> mealie.backend.schema.meal_plan-new_meal
+  mealie.backend.services -> mealie.backend.schema.openai-_base
+  mealie.backend.services -> mealie.backend.schema.openai-general
+  mealie.backend.services -> mealie.backend.schema.openai-recipe
+  mealie.backend.services -> mealie.backend.schema.openai-recipe_ingredient
+  mealie.backend.services -> mealie.backend.schema.recipe
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe_category
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe_image_types
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe_ingredient
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe_notes
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe_settings
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe_step
+  mealie.backend.services -> mealie.backend.schema.recipe-recipe_timeline_events
+  mealie.backend.services -> mealie.backend.schema.recipe-request_helpers
+  mealie.backend.services -> mealie.backend.schema.reports-reports
+  mealie.backend.services -> mealie.backend.schema.response-pagination
+  mealie.backend.services -> mealie.backend.schema.user
+  mealie.backend.services -> mealie.backend.schema.user-registration
+  mealie.backend.services -> mealie.backend.schema.user-user
+  mealie.backend.services -> mealie.backend.schema.user-user_passwords
+}
+
+views {
+  view code-schema of mealie.backend.schema {
+    title "Code — mealie.schema"
+    description "Module-level imports within mealie.schema (from grimp.dot)"
+
+    group "_mealie" {
+      include mealie.backend.schema._mealie-datetime_parse, mealie.backend.schema._mealie-mealie_model, mealie.backend.schema._mealie-types, mealie.backend.schema._mealie-validators
+    }
+    group "admin" {
+      include mealie.backend.schema.admin-about, mealie.backend.schema.admin-backup, mealie.backend.schema.admin-debug, mealie.backend.schema.admin-email, mealie.backend.schema.admin-maintenance, mealie.backend.schema.admin-migration, mealie.backend.schema.admin-restore
+    }
+    group "analytics" {
+      include mealie.backend.schema.analytics-analytics
+    }
+    group "cookbook" {
+      include mealie.backend.schema.cookbook-cookbook
+    }
+    group "group" {
+      include mealie.backend.schema.group-group, mealie.backend.schema.group-group_exports, mealie.backend.schema.group-group_migration, mealie.backend.schema.group-group_preferences, mealie.backend.schema.group-group_seeder, mealie.backend.schema.group-group_statistics
+    }
+    group "household" {
+      include mealie.backend.schema.household-group_events, mealie.backend.schema.household-group_recipe_action, mealie.backend.schema.household-group_shopping_list, mealie.backend.schema.household-household, mealie.backend.schema.household-household_permissions, mealie.backend.schema.household-household_preferences, mealie.backend.schema.household-household_statistics, mealie.backend.schema.household-invite_token, mealie.backend.schema.household-webhook
+    }
+    group "labels" {
+      include mealie.backend.schema.labels-multi_purpose_label
+    }
+    group "meal_plan" {
+      include mealie.backend.schema.meal_plan-new_meal, mealie.backend.schema.meal_plan-plan_rules, mealie.backend.schema.meal_plan-shopping_list
+    }
+    group "openai" {
+      include mealie.backend.schema.openai-_base, mealie.backend.schema.openai-general, mealie.backend.schema.openai-recipe, mealie.backend.schema.openai-recipe_ingredient
+    }
+    group "recipe" {
+      include mealie.backend.schema.recipe-recipe, mealie.backend.schema.recipe-recipe_asset, mealie.backend.schema.recipe-recipe_bulk_actions, mealie.backend.schema.recipe-recipe_category, mealie.backend.schema.recipe-recipe_comments, mealie.backend.schema.recipe-recipe_image_types, mealie.backend.schema.recipe-recipe_ingredient, mealie.backend.schema.recipe-recipe_notes, mealie.backend.schema.recipe-recipe_nutrition, mealie.backend.schema.recipe-recipe_scraper, mealie.backend.schema.recipe-recipe_settings, mealie.backend.schema.recipe-recipe_share_token, mealie.backend.schema.recipe-recipe_step, mealie.backend.schema.recipe-recipe_suggestion, mealie.backend.schema.recipe-recipe_timeline_events, mealie.backend.schema.recipe-recipe_tool, mealie.backend.schema.recipe-request_helpers
+    }
+    group "reports" {
+      include mealie.backend.schema.reports-reports
+    }
+    group "response" {
+      include mealie.backend.schema.response-pagination, mealie.backend.schema.response-query_search, mealie.backend.schema.response-responses, mealie.backend.schema.response-validation
+    }
+    group "schema (root)" {
+      include mealie.backend.schema._mealie, mealie.backend.schema.admin, mealie.backend.schema.analytics, mealie.backend.schema.cookbook, mealie.backend.schema.group, mealie.backend.schema.household, mealie.backend.schema.labels, mealie.backend.schema.make_dependable, mealie.backend.schema.mapper, mealie.backend.schema.meal_plan, mealie.backend.schema.openai, mealie.backend.schema.recipe, mealie.backend.schema.reports, mealie.backend.schema.response, mealie.backend.schema.static, mealie.backend.schema.user
+    }
+    group "static" {
+      include mealie.backend.schema.static-recipe_keys
+    }
+    group "user" {
+      include mealie.backend.schema.user-auth, mealie.backend.schema.user-registration, mealie.backend.schema.user-user, mealie.backend.schema.user-user_passwords
+    }
+
+    include mealie.backend.schema.* -> mealie.backend.schema.*
+
+    // Boundary components
+    include mealie.backend.core, mealie.backend.db, mealie.backend.lang, mealie.backend.pkgs, mealie.backend.repos, mealie.backend.routes, mealie.backend.services
+    include mealie.backend.schema.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.schema.*
+
+    autoLayout TopBottom
+  }
+}

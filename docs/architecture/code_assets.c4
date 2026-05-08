@@ -1,0 +1,32 @@
+// Code-level view for mealie.assets
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.assets {
+    users = module "users"
+  }
+
+
+  // Inbound imports from other packages into mealie.assets
+  mealie.backend.repos -> mealie.backend.assets.users
+}
+
+views {
+  view code-assets of mealie.backend.assets {
+    title "Code — mealie.assets"
+    description "Module-level imports within mealie.assets (from grimp.dot)"
+
+    group "assets (root)" {
+      include mealie.backend.assets.users
+    }
+
+    include mealie.backend.assets.* -> mealie.backend.assets.*
+
+    // Boundary components
+    include mealie.backend.repos
+    include mealie.backend.assets.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.assets.*
+
+    autoLayout TopBottom
+  }
+}

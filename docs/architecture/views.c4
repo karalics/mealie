@@ -1,0 +1,86 @@
+views {
+
+  // ── Level 1: System Context ──────────────────────────────────
+  view system-context {
+    title "System Context — Mealie"
+    description "External actors and the Mealie system boundary"
+
+    include
+      mealie,
+      browser,
+      recipe-sites,
+      openai-api,
+      smtp-server,
+      auth-provider,
+      apprise-targets
+
+    include
+      browser -> mealie,
+      mealie -> recipe-sites,
+      mealie -> openai-api,
+      mealie -> smtp-server,
+      mealie -> auth-provider,
+      mealie -> apprise-targets
+
+    autoLayout TopBottom
+  }
+
+  // ── Level 2: Container ───────────────────────────────────────
+  view containers of mealie {
+    title "Container View — Mealie"
+    description "Frontend, backend, data stores, and external integrations"
+
+    include *
+    include mealie -> *
+    include * -> mealie
+    include
+      browser -> mealie.frontend,
+      mealie.frontend -> mealie.backend,
+      mealie.backend -> mealie.sqlite,
+      mealie.backend -> mealie.postgres,
+      mealie.backend -> mealie.filesystem,
+      mealie.backend -> recipe-sites,
+      mealie.backend -> openai-api,
+      mealie.backend -> apprise-targets,
+      mealie.backend -> smtp-server,
+      mealie.backend -> auth-provider
+
+    autoLayout TopBottom
+  }
+
+  // ── Level 3: Component (Backend) ─────────────────────────────
+  view components of mealie.backend {
+    title "Component View — Backend Packages"
+    description "Top-level Python packages and their import dependencies (from grimp.dot)"
+
+    include *
+    include mealie.backend.* -> mealie.backend.*
+
+    style mealie.backend.routes { color sky }
+    style mealie.backend.services { color indigo }
+    style mealie.backend.repos { color green }
+    style mealie.backend.schema { color amber }
+    style mealie.backend.db { color red }
+    style mealie.backend.core { color slate }
+    style mealie.backend.pkgs { color green; border dashed }
+    style mealie.backend.lang { color sky }
+    style element.tag = #layering-violation { color red }
+
+    autoLayout TopBottom
+  }
+
+  // ── Component view: violations only ──────────────────────────
+  view violations of mealie.backend {
+    title "Layering Violations — Backend"
+    description "Only the upward/lateral dependency violations between packages"
+
+    include mealie.backend.*
+    include mealie.backend.* -[violation]-> mealie.backend.*
+    exclude mealie.backend.* -[imports]-> mealie.backend.*
+
+    style element.tag = #standalone { color green; opacity 30% }
+    style element.tag = #entry-point { color slate; opacity 30% }
+
+    autoLayout TopBottom
+  }
+}

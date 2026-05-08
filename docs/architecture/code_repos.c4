@@ -1,0 +1,136 @@
+// Code-level view for mealie.repos
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.repos {
+    _init = module "__init__"
+    _utils = module "_utils"
+    all_repositories = module "all_repositories"
+    repository_cookbooks = module "repository_cookbooks"
+    repository_factory = module "repository_factory"
+    repository_foods = module "repository_foods"
+    repository_generic = module "repository_generic"
+    repository_group = module "repository_group"
+    repository_household = module "repository_household"
+    repository_meal_plan_rules = module "repository_meal_plan_rules"
+    repository_meals = module "repository_meals"
+    repository_recipes = module "repository_recipes"
+    repository_shopping_list = module "repository_shopping_list"
+    repository_units = module "repository_units"
+    repository_users = module "repository_users"
+    seed-_abstract_seeder = module "seed._abstract_seeder"
+    seed-init_users = module "seed.init_users"
+    seed-resources-foods = module "seed.resources.foods"
+    seed-resources-units = module "seed.resources.units"
+    seed-seeders = module "seed.seeders"
+  }
+
+  // Internal imports within mealie.repos
+  mealie.backend.repos._init -[imports]-> mealie.backend.repos.repository_factory
+  mealie.backend.repos.all_repositories -[imports]-> mealie.backend.repos._utils
+  mealie.backend.repos.all_repositories -[imports]-> mealie.backend.repos.repository_factory
+  mealie.backend.repos.repository_cookbooks -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos._utils
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_cookbooks
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_foods
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_group
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_household
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_meal_plan_rules
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_meals
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_recipes
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_shopping_list
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_units
+  mealie.backend.repos.repository_factory -[imports]-> mealie.backend.repos.repository_users
+  mealie.backend.repos.repository_foods -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_generic -[imports]-> mealie.backend.repos._utils
+  mealie.backend.repos.repository_group -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_household -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_meal_plan_rules -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_meals -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_recipes -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_shopping_list -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_units -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.repository_units -[imports]-> mealie.backend.repos.seed-seeders
+  mealie.backend.repos.repository_users -[imports]-> mealie.backend.repos.repository_generic
+  mealie.backend.repos.seed-_abstract_seeder -[imports]-> mealie.backend.repos.repository_factory
+  mealie.backend.repos.seed-init_users -[imports]-> mealie.backend.repos.repository_factory
+  mealie.backend.repos.seed-seeders -[imports]-> mealie.backend.repos.seed-_abstract_seeder
+  mealie.backend.repos.seed-seeders -[imports]-> mealie.backend.repos.seed-resources-foods
+  mealie.backend.repos.seed-seeders -[imports]-> mealie.backend.repos.seed-resources-units
+
+  // Outbound imports from mealie.repos to other packages
+  mealie.backend.repos.repository_cookbooks -> mealie.backend.db
+  mealie.backend.repos.repository_cookbooks -> mealie.backend.schema
+  mealie.backend.repos.repository_factory -> mealie.backend.db
+  mealie.backend.repos.repository_factory -> mealie.backend.schema
+  mealie.backend.repos.repository_foods -> mealie.backend.db
+  mealie.backend.repos.repository_foods -> mealie.backend.schema
+  mealie.backend.repos.repository_generic -> mealie.backend.core
+  mealie.backend.repos.repository_generic -> mealie.backend.db
+  mealie.backend.repos.repository_generic -> mealie.backend.schema
+  mealie.backend.repos.repository_generic -> mealie.backend.services
+  mealie.backend.repos.repository_group -> mealie.backend.db
+  mealie.backend.repos.repository_group -> mealie.backend.schema
+  mealie.backend.repos.repository_household -> mealie.backend.db
+  mealie.backend.repos.repository_household -> mealie.backend.schema
+  mealie.backend.repos.repository_meal_plan_rules -> mealie.backend.db
+  mealie.backend.repos.repository_meal_plan_rules -> mealie.backend.schema
+  mealie.backend.repos.repository_meals -> mealie.backend.db
+  mealie.backend.repos.repository_meals -> mealie.backend.schema
+  mealie.backend.repos.repository_recipes -> mealie.backend.db
+  mealie.backend.repos.repository_recipes -> mealie.backend.schema
+  mealie.backend.repos.repository_recipes -> mealie.backend.services
+  mealie.backend.repos.repository_shopping_list -> mealie.backend.db
+  mealie.backend.repos.repository_shopping_list -> mealie.backend.schema
+  mealie.backend.repos.repository_units -> mealie.backend.db
+  mealie.backend.repos.repository_units -> mealie.backend.lang
+  mealie.backend.repos.repository_units -> mealie.backend.schema
+  mealie.backend.repos.repository_users -> mealie.backend.assets
+  mealie.backend.repos.repository_users -> mealie.backend.core
+  mealie.backend.repos.repository_users -> mealie.backend.db
+  mealie.backend.repos.repository_users -> mealie.backend.schema
+  mealie.backend.repos.seed-_abstract_seeder -> mealie.backend.core
+  mealie.backend.repos.seed-init_users -> mealie.backend.core
+  mealie.backend.repos.seed-seeders -> mealie.backend.schema
+  mealie.backend.repos.seed-seeders -> mealie.backend.services
+
+  // Inbound imports from other packages into mealie.repos
+  mealie.backend.core -> mealie.backend.repos.all_repositories
+  mealie.backend.db -> mealie.backend.repos.all_repositories
+  mealie.backend.db -> mealie.backend.repos.repository_factory
+  mealie.backend.db -> mealie.backend.repos.seed-init_users
+  mealie.backend.routes -> mealie.backend.repos._utils
+  mealie.backend.routes -> mealie.backend.repos.all_repositories
+  mealie.backend.routes -> mealie.backend.repos.repository_factory
+  mealie.backend.routes -> mealie.backend.repos.repository_generic
+  mealie.backend.routes -> mealie.backend.repos.repository_meals
+  mealie.backend.routes -> mealie.backend.repos.repository_recipes
+  mealie.backend.services -> mealie.backend.repos.all_repositories
+  mealie.backend.services -> mealie.backend.repos.repository_factory
+  mealie.backend.services -> mealie.backend.repos.repository_generic
+  mealie.backend.services -> mealie.backend.repos.seed-seeders
+}
+
+views {
+  view code-repos of mealie.backend.repos {
+    title "Code — mealie.repos"
+    description "Module-level imports within mealie.repos (from grimp.dot)"
+
+    group "repos (root)" {
+      include mealie.backend.repos._init, mealie.backend.repos._utils, mealie.backend.repos.all_repositories, mealie.backend.repos.repository_cookbooks, mealie.backend.repos.repository_factory, mealie.backend.repos.repository_foods, mealie.backend.repos.repository_generic, mealie.backend.repos.repository_group, mealie.backend.repos.repository_household, mealie.backend.repos.repository_meal_plan_rules, mealie.backend.repos.repository_meals, mealie.backend.repos.repository_recipes, mealie.backend.repos.repository_shopping_list, mealie.backend.repos.repository_units, mealie.backend.repos.repository_users
+    }
+    group "seed" {
+      include mealie.backend.repos.seed-_abstract_seeder, mealie.backend.repos.seed-init_users, mealie.backend.repos.seed-resources-foods, mealie.backend.repos.seed-resources-units, mealie.backend.repos.seed-seeders
+    }
+
+    include mealie.backend.repos.* -> mealie.backend.repos.*
+
+    // Boundary components
+    include mealie.backend.assets, mealie.backend.core, mealie.backend.db, mealie.backend.lang, mealie.backend.routes, mealie.backend.schema, mealie.backend.services
+    include mealie.backend.repos.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.repos.*
+
+    autoLayout TopBottom
+  }
+}

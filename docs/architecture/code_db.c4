@@ -1,0 +1,398 @@
+// Code-level view for mealie.db
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.db {
+    db_setup = module "db_setup"
+    init_db = module "init_db"
+    migration_types = module "migration_types"
+    models-_all_models = module "models._all_models"
+    models-_model_base = module "models._model_base"
+    models-_model_utils-auto_init = module "models._model_utils.auto_init"
+    models-_model_utils-datetime = module "models._model_utils.datetime"
+    models-_model_utils-guid = module "models._model_utils.guid"
+    models-_model_utils-helpers = module "models._model_utils.helpers"
+    models-group = module "models.group"
+    models-group-exports = module "models.group.exports"
+    models-group-group = module "models.group.group"
+    models-group-preferences = module "models.group.preferences"
+    models-group-report = module "models.group.report"
+    models-household = module "models.household"
+    models-household-cookbook = module "models.household.cookbook"
+    models-household-events = module "models.household.events"
+    models-household-household = module "models.household.household"
+    models-household-household_to_recipe = module "models.household.household_to_recipe"
+    models-household-invite_tokens = module "models.household.invite_tokens"
+    models-household-mealplan = module "models.household.mealplan"
+    models-household-preferences = module "models.household.preferences"
+    models-household-recipe_action = module "models.household.recipe_action"
+    models-household-shopping_list = module "models.household.shopping_list"
+    models-household-webhooks = module "models.household.webhooks"
+    models-labels = module "models.labels"
+    models-recipe = module "models.recipe"
+    models-recipe-api_extras = module "models.recipe.api_extras"
+    models-recipe-assets = module "models.recipe.assets"
+    models-recipe-category = module "models.recipe.category"
+    models-recipe-comment = module "models.recipe.comment"
+    models-recipe-ingredient = module "models.recipe.ingredient"
+    models-recipe-instruction = module "models.recipe.instruction"
+    models-recipe-note = module "models.recipe.note"
+    models-recipe-nutrition = module "models.recipe.nutrition"
+    models-recipe-recipe = module "models.recipe.recipe"
+    models-recipe-recipe_timeline = module "models.recipe.recipe_timeline"
+    models-recipe-settings = module "models.recipe.settings"
+    models-recipe-shared = module "models.recipe.shared"
+    models-recipe-tag = module "models.recipe.tag"
+    models-recipe-tool = module "models.recipe.tool"
+    models-server = module "models.server"
+    models-server-task = module "models.server.task"
+    models-users = module "models.users"
+    models-users-password_reset = module "models.users.password_reset"
+    models-users-user_to_recipe = module "models.users.user_to_recipe"
+    models-users-users = module "models.users.users"
+  }
+
+  // Internal imports within mealie.db
+  mealie.backend.db.init_db -[imports]-> mealie.backend.db.db_setup
+  mealie.backend.db.migration_types -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.migration_types -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-_all_models -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-_all_models -[imports]-> mealie.backend.db.models-labels
+  mealie.backend.db.models-_all_models -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-_all_models -[imports]-> mealie.backend.db.models-server
+  mealie.backend.db.models-_all_models -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-_model_base -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-_model_utils-auto_init -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-_model_utils-auto_init -[imports]-> mealie.backend.db.models-_model_utils-helpers
+  mealie.backend.db.models-group -[imports]-> mealie.backend.db.models-group-exports
+  mealie.backend.db.models-group -[imports]-> mealie.backend.db.models-group-group
+  mealie.backend.db.models-group -[imports]-> mealie.backend.db.models-group-preferences
+  mealie.backend.db.models-group -[imports]-> mealie.backend.db.models-group-report
+  mealie.backend.db.models-group-exports -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-group-exports -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-group-exports -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-group-exports -[imports]-> mealie.backend.db.models-group-group
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-group-exports
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-group-preferences
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-group-report
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household-cookbook
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household-events
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household-invite_tokens
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household-mealplan
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household-recipe_action
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household-shopping_list
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-household-webhooks
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-labels
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-recipe-category
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-server-task
+  mealie.backend.db.models-group-group -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-group-preferences -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-group-preferences -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-group-preferences -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-group-preferences -[imports]-> mealie.backend.db.models-group-group
+  mealie.backend.db.models-group-report -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-group-report -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-group-report -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-group-report -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-group-report -[imports]-> mealie.backend.db.models-group-group
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-cookbook
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-events
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-household_to_recipe
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-invite_tokens
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-mealplan
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-preferences
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-recipe_action
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-shopping_list
+  mealie.backend.db.models-household -[imports]-> mealie.backend.db.models-household-webhooks
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-recipe-category
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-recipe-tag
+  mealie.backend.db.models-household-cookbook -[imports]-> mealie.backend.db.models-recipe-tool
+  mealie.backend.db.models-household-events -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-events -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-events -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-events -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-events -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-household
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-household-household_to_recipe
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-recipe-ingredient
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-recipe-tool
+  mealie.backend.db.models-household-household -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-household-household_to_recipe -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-household_to_recipe -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-household_to_recipe -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-household-household_to_recipe -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-household_to_recipe -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-household_to_recipe -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-household-household_to_recipe -[imports]-> mealie.backend.db.models-recipe-recipe
+  mealie.backend.db.models-household-invite_tokens -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-invite_tokens -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-invite_tokens -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-invite_tokens -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-invite_tokens -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-recipe-category
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-recipe-tag
+  mealie.backend.db.models-household-mealplan -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-household-preferences -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-preferences -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-preferences -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-preferences -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-recipe_action -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-recipe_action -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-recipe_action -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-recipe_action -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-recipe_action -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-labels
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-recipe-api_extras
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-recipe-ingredient
+  mealie.backend.db.models-household-shopping_list -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-household-webhooks -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-household-webhooks -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-household-webhooks -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-household-webhooks -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-household-webhooks -[imports]-> mealie.backend.db.models-household-household
+  mealie.backend.db.models-labels -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-labels -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-labels -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-labels -[imports]-> mealie.backend.db.models-group-group
+  mealie.backend.db.models-labels -[imports]-> mealie.backend.db.models-household-shopping_list
+  mealie.backend.db.models-labels -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-api_extras
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-assets
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-category
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-comment
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-ingredient
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-instruction
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-note
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-nutrition
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-recipe
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-recipe_timeline
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-settings
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-shared
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-tag
+  mealie.backend.db.models-recipe -[imports]-> mealie.backend.db.models-recipe-tool
+  mealie.backend.db.models-recipe-api_extras -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-api_extras -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-assets -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-assets -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-category -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-category -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-category -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-recipe-category -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-recipe-comment -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-comment -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-recipe-comment -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-comment -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-recipe-comment -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-household
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-labels
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-recipe-api_extras
+  mealie.backend.db.models-recipe-ingredient -[imports]-> mealie.backend.db.models-recipe-recipe
+  mealie.backend.db.models-recipe-instruction -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-instruction -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-recipe-instruction -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-note -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-note -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-nutrition -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-nutrition -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-household
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-household-household_to_recipe
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-api_extras
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-assets
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-category
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-comment
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-ingredient
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-instruction
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-note
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-nutrition
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-recipe_timeline
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-settings
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-shared
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-tag
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-recipe-tool
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-recipe-recipe -[imports]-> mealie.backend.db.models-users-user_to_recipe
+  mealie.backend.db.models-recipe-recipe_timeline -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-recipe_timeline -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-recipe-recipe_timeline -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-recipe-recipe_timeline -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-recipe_timeline -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-recipe-recipe_timeline -[imports]-> mealie.backend.db.models-users
+  mealie.backend.db.models-recipe-settings -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-settings -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-shared -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-shared -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-recipe-shared -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-recipe-shared -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-shared -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-recipe-tag -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-tag -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-tag -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-recipe-tag -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-recipe-tool -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-recipe-tool -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-recipe-tool -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-recipe-tool -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-recipe-tool -[imports]-> mealie.backend.db.models-household
+  mealie.backend.db.models-recipe-tool -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-server -[imports]-> mealie.backend.db.models-server-task
+  mealie.backend.db.models-server-task -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-server-task -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-server-task -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-server-task -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-server-task -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-users -[imports]-> mealie.backend.db.models-users-password_reset
+  mealie.backend.db.models-users -[imports]-> mealie.backend.db.models-users-user_to_recipe
+  mealie.backend.db.models-users -[imports]-> mealie.backend.db.models-users-users
+  mealie.backend.db.models-users-password_reset -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-users-password_reset -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-users-password_reset -[imports]-> mealie.backend.db.models-users-users
+  mealie.backend.db.models-users-user_to_recipe -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-users-user_to_recipe -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-users-user_to_recipe -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-users-user_to_recipe -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-users-user_to_recipe -[imports]-> mealie.backend.db.models-recipe-recipe
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-_model_base
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-_model_utils-auto_init
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-group
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-household
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-household-mealplan
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-household-shopping_list
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-recipe
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-users-password_reset
+  mealie.backend.db.models-users-users -[imports]-> mealie.backend.db.models-users-user_to_recipe
+
+  // Outbound imports from mealie.db to other packages
+  mealie.backend.db.db_setup -> mealie.backend.core
+  mealie.backend.db.init_db -> mealie.backend.core
+  mealie.backend.db.init_db -> mealie.backend.repos
+  mealie.backend.db.init_db -> mealie.backend.schema
+  mealie.backend.db.init_db -> mealie.backend.services
+  mealie.backend.db.models-recipe-category -> mealie.backend.core
+  mealie.backend.db.models-recipe-tag -> mealie.backend.core
+  mealie.backend.db.models-users-users -> mealie.backend.core
+
+  // Inbound imports from other packages into mealie.db
+  mealie.backend.app-mod -> mealie.backend.db.init_db
+  mealie.backend.core -> mealie.backend.db.db_setup
+  mealie.backend.core -> mealie.backend.db.models-users-users
+  mealie.backend.repos -> mealie.backend.db.models-_model_base
+  mealie.backend.repos -> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.repos -> mealie.backend.db.models-group
+  mealie.backend.repos -> mealie.backend.db.models-group-exports
+  mealie.backend.repos -> mealie.backend.db.models-group-preferences
+  mealie.backend.repos -> mealie.backend.db.models-household
+  mealie.backend.repos -> mealie.backend.db.models-household-cookbook
+  mealie.backend.repos -> mealie.backend.db.models-household-events
+  mealie.backend.repos -> mealie.backend.db.models-household-household
+  mealie.backend.repos -> mealie.backend.db.models-household-household_to_recipe
+  mealie.backend.repos -> mealie.backend.db.models-household-invite_tokens
+  mealie.backend.repos -> mealie.backend.db.models-household-mealplan
+  mealie.backend.repos -> mealie.backend.db.models-household-preferences
+  mealie.backend.repos -> mealie.backend.db.models-household-recipe_action
+  mealie.backend.repos -> mealie.backend.db.models-household-shopping_list
+  mealie.backend.repos -> mealie.backend.db.models-household-webhooks
+  mealie.backend.repos -> mealie.backend.db.models-labels
+  mealie.backend.repos -> mealie.backend.db.models-recipe-category
+  mealie.backend.repos -> mealie.backend.db.models-recipe-comment
+  mealie.backend.repos -> mealie.backend.db.models-recipe-ingredient
+  mealie.backend.repos -> mealie.backend.db.models-recipe-recipe
+  mealie.backend.repos -> mealie.backend.db.models-recipe-recipe_timeline
+  mealie.backend.repos -> mealie.backend.db.models-recipe-settings
+  mealie.backend.repos -> mealie.backend.db.models-recipe-shared
+  mealie.backend.repos -> mealie.backend.db.models-recipe-tag
+  mealie.backend.repos -> mealie.backend.db.models-recipe-tool
+  mealie.backend.repos -> mealie.backend.db.models-users
+  mealie.backend.repos -> mealie.backend.db.models-users-password_reset
+  mealie.backend.repos -> mealie.backend.db.models-users-user_to_recipe
+  mealie.backend.repos -> mealie.backend.db.models-users-users
+  mealie.backend.routes -> mealie.backend.db.db_setup
+  mealie.backend.routes -> mealie.backend.db.models-household-cookbook
+  mealie.backend.routes -> mealie.backend.db.models-users-users
+  mealie.backend.schema -> mealie.backend.db.models-_model_base
+  mealie.backend.schema -> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.schema -> mealie.backend.db.models-group
+  mealie.backend.schema -> mealie.backend.db.models-household
+  mealie.backend.schema -> mealie.backend.db.models-household-cookbook
+  mealie.backend.schema -> mealie.backend.db.models-household-household
+  mealie.backend.schema -> mealie.backend.db.models-household-preferences
+  mealie.backend.schema -> mealie.backend.db.models-recipe
+  mealie.backend.schema -> mealie.backend.db.models-recipe-recipe
+  mealie.backend.schema -> mealie.backend.db.models-recipe-recipe_timeline
+  mealie.backend.schema -> mealie.backend.db.models-users
+  mealie.backend.schema -> mealie.backend.db.models-users-user_to_recipe
+  mealie.backend.schema -> mealie.backend.db.models-users-users
+  mealie.backend.services -> mealie.backend.db.db_setup
+  mealie.backend.services -> mealie.backend.db.init_db
+  mealie.backend.services -> mealie.backend.db.models-_model_base
+  mealie.backend.services -> mealie.backend.db.models-_model_utils-datetime
+  mealie.backend.services -> mealie.backend.db.models-_model_utils-guid
+  mealie.backend.services -> mealie.backend.db.models-group-exports
+  mealie.backend.services -> mealie.backend.db.models-household
+  mealie.backend.services -> mealie.backend.db.models-household-webhooks
+  mealie.backend.services -> mealie.backend.db.models-recipe-ingredient
+  mealie.backend.services -> mealie.backend.db.models-users-password_reset
+  mealie.backend.services -> mealie.backend.db.models-users-users
+}
+
+views {
+  view code-db of mealie.backend.db {
+    title "Code — mealie.db"
+    description "Module-level imports within mealie.db (from grimp.dot)"
+
+    group "models" {
+      include mealie.backend.db.models-_all_models, mealie.backend.db.models-_model_base, mealie.backend.db.models-_model_utils-auto_init, mealie.backend.db.models-_model_utils-datetime, mealie.backend.db.models-_model_utils-guid, mealie.backend.db.models-_model_utils-helpers, mealie.backend.db.models-group, mealie.backend.db.models-group-exports, mealie.backend.db.models-group-group, mealie.backend.db.models-group-preferences, mealie.backend.db.models-group-report, mealie.backend.db.models-household, mealie.backend.db.models-household-cookbook, mealie.backend.db.models-household-events, mealie.backend.db.models-household-household, mealie.backend.db.models-household-household_to_recipe, mealie.backend.db.models-household-invite_tokens, mealie.backend.db.models-household-mealplan, mealie.backend.db.models-household-preferences, mealie.backend.db.models-household-recipe_action, mealie.backend.db.models-household-shopping_list, mealie.backend.db.models-household-webhooks, mealie.backend.db.models-labels, mealie.backend.db.models-recipe, mealie.backend.db.models-recipe-api_extras, mealie.backend.db.models-recipe-assets, mealie.backend.db.models-recipe-category, mealie.backend.db.models-recipe-comment, mealie.backend.db.models-recipe-ingredient, mealie.backend.db.models-recipe-instruction, mealie.backend.db.models-recipe-note, mealie.backend.db.models-recipe-nutrition, mealie.backend.db.models-recipe-recipe, mealie.backend.db.models-recipe-recipe_timeline, mealie.backend.db.models-recipe-settings, mealie.backend.db.models-recipe-shared, mealie.backend.db.models-recipe-tag, mealie.backend.db.models-recipe-tool, mealie.backend.db.models-server, mealie.backend.db.models-server-task, mealie.backend.db.models-users, mealie.backend.db.models-users-password_reset, mealie.backend.db.models-users-user_to_recipe, mealie.backend.db.models-users-users
+    }
+    group "db (root)" {
+      include mealie.backend.db.db_setup, mealie.backend.db.init_db, mealie.backend.db.migration_types
+    }
+
+    include mealie.backend.db.* -> mealie.backend.db.*
+
+    // Boundary components
+    include mealie.backend.app-mod, mealie.backend.core, mealie.backend.repos, mealie.backend.routes, mealie.backend.schema, mealie.backend.services
+    include mealie.backend.db.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.db.*
+
+    autoLayout TopBottom
+  }
+}

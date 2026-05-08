@@ -1,0 +1,49 @@
+// Code-level view for mealie.lang
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.lang {
+    _init = module "__init__"
+    locale_config = module "locale_config"
+    providers = module "providers"
+  }
+
+  // Internal imports within mealie.lang
+  mealie.backend.lang._init -[imports]-> mealie.backend.lang.providers
+  mealie.backend.lang.providers -[imports]-> mealie.backend.lang.locale_config
+
+  // Outbound imports from mealie.lang to other packages
+  mealie.backend.lang.providers -> mealie.backend.pkgs
+
+  // Inbound imports from other packages into mealie.lang
+  mealie.backend.core -> mealie.backend.lang.providers
+  mealie.backend.middleware -> mealie.backend.lang.providers
+  mealie.backend.repos -> mealie.backend.lang.providers
+  mealie.backend.routes -> mealie.backend.lang._init
+  mealie.backend.routes -> mealie.backend.lang.locale_config
+  mealie.backend.routes -> mealie.backend.lang.providers
+  mealie.backend.schema -> mealie.backend.lang.locale_config
+  mealie.backend.schema -> mealie.backend.lang.providers
+  mealie.backend.services -> mealie.backend.lang._init
+  mealie.backend.services -> mealie.backend.lang.providers
+}
+
+views {
+  view code-lang of mealie.backend.lang {
+    title "Code — mealie.lang"
+    description "Module-level imports within mealie.lang (from grimp.dot)"
+
+    group "lang (root)" {
+      include mealie.backend.lang._init, mealie.backend.lang.locale_config, mealie.backend.lang.providers
+    }
+
+    include mealie.backend.lang.* -> mealie.backend.lang.*
+
+    // Boundary components
+    include mealie.backend.core, mealie.backend.middleware, mealie.backend.pkgs, mealie.backend.repos, mealie.backend.routes, mealie.backend.schema, mealie.backend.services
+    include mealie.backend.lang.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.lang.*
+
+    autoLayout TopBottom
+  }
+}

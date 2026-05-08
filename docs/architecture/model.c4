@@ -1,0 +1,181 @@
+model {
+  // ── System Context level ─────────────────────────────────────────
+  browser = actor "Browser / Mobile User"
+  recipe-sites = external-system "Recipe Websites" {
+    description "Public websites hosting recipe content"
+  }
+  openai-api = external-system "OpenAI-compatible API" {
+    description "LLM for ingredient parsing, recipe-from-image, audio transcription"
+  }
+  smtp-server = external-system "SMTP Server" {
+    description "Email delivery for password resets and invitations"
+  }
+  auth-provider = external-system "LDAP / OIDC Provider" {
+    description "Corporate directory or SSO provider"
+  }
+  apprise-targets = external-system "Notification Targets" {
+    description "Webhooks, push notifications, Slack, etc. via Apprise"
+  }
+
+  mealie = system "Mealie" {
+    description "Self-hosted recipe manager, meal planner, and shopping list"
+
+    // ── Container level ──────────────────────────────────────────
+    frontend = container "Nuxt 4 Frontend" {
+      technology "Vue 3 / TypeScript / Vuetify 4"
+      description "SPA served to browsers; API client layer in frontend/app/lib/api/"
+    }
+
+    backend = container "FastAPI Backend" {
+      #entry-point
+      technology "Python 3.12 / FastAPI / Uvicorn"
+      description "REST API, business logic, data access, background scheduler"
+
+      // ── Component level (packages from grimp.dot) ────────────
+      routes = component "mealie.routes" {
+        description "HTTP controllers — 57 class-based views via @controller decorator"
+      }
+      services = component "mealie.services" {
+        description "Business logic — scraping, OpenAI, events, scheduling, migrations"
+      }
+      repos = component "mealie.repos" {
+        description "Data access — AllRepositories factory with ~30 typed repositories"
+      }
+      schema = component "mealie.schema" {
+        description "Pydantic DTOs — request/response models with *Create/*Update/*In/*Out suffixes"
+      }
+      db = component "mealie.db" {
+        description "SQLAlchemy ORM models, engine/session factory, Alembic migrations"
+      }
+      core = component "mealie.core" {
+        description "Cross-cutting — AppSettings, JWT security, auth providers, DI helpers"
+      }
+      pkgs = component "mealie.pkgs" {
+        #standalone
+        description "Standalone utilities — cache, i18n, img, safehttp, stats (zero mealie.* imports)"
+      }
+      lang = component "mealie.lang" {
+        description "Backend i18n — translation message files and Translator provider"
+      }
+      middleware = component "mealie.middleware" {
+        description "ASGI middleware — locale context injection"
+      }
+      app-mod = component "mealie.app" {
+        #entry-point
+        description "FastAPI app creation, middleware registration, scheduler startup"
+      }
+      main-mod = component "mealie.main" {
+        #entry-point
+        description "Uvicorn production entry point"
+      }
+      assets = component "mealie.assets" {
+        description "Static seed data — default user avatar"
+      }
+    }
+
+    sqlite = storage "SQLite" {
+      description "Default embedded database (WAL mode)"
+    }
+    postgres = storage "PostgreSQL" {
+      description "Optional production database"
+    }
+    filesystem = storage "Filesystem" {
+      description "Recipe images, backups, export archives"
+    }
+  }
+
+  // ── System Context relationships ─────────────────────────────
+  browser -[http]-> mealie "HTTPS"
+  mealie -[http]-> recipe-sites "scrape recipes"
+  mealie -[http]-> openai-api "AI parsing"
+  mealie -[smtp-rel]-> smtp-server "send email"
+  mealie -[ldap-rel]-> auth-provider "authenticate"
+  mealie -[http]-> apprise-targets "push notifications"
+
+  // ── Container relationships ──────────────────────────────────
+  browser -[http]-> mealie.frontend "HTTPS"
+  mealie.frontend -[http]-> mealie.backend "REST /api/*"
+  mealie.backend -> mealie.sqlite "SQLAlchemy"
+  mealie.backend -> mealie.postgres "SQLAlchemy"
+  mealie.backend -> mealie.filesystem "read/write files"
+
+  mealie.backend -[http]-> recipe-sites "recipe-scrapers + httpx"
+  mealie.backend -[http]-> openai-api "OpenAI SDK"
+  mealie.backend -[http]-> apprise-targets "Apprise library"
+  mealie.backend -[smtp-rel]-> smtp-server "smtplib"
+  mealie.backend -[ldap-rel]-> auth-provider "python-ldap / authlib"
+
+  // ── Component relationships (from grimp.dot package-level edges) ──
+  // Clean downward: routes → services → repos → db
+  mealie.backend.routes -[imports]-> mealie.backend.services
+  mealie.backend.routes -[imports]-> mealie.backend.repos
+  mealie.backend.routes -[imports]-> mealie.backend.schema
+  mealie.backend.routes -[imports]-> mealie.backend.core
+  mealie.backend.routes -[imports]-> mealie.backend.db
+  mealie.backend.routes -[imports]-> mealie.backend.lang
+  mealie.backend.routes -[imports]-> mealie.backend.pkgs
+
+  mealie.backend.services -[imports]-> mealie.backend.repos
+  mealie.backend.services -[imports]-> mealie.backend.schema
+  mealie.backend.services -[imports]-> mealie.backend.core
+  mealie.backend.services -[imports]-> mealie.backend.db
+  mealie.backend.services -[imports]-> mealie.backend.lang
+  mealie.backend.services -[imports]-> mealie.backend.pkgs
+
+  mealie.backend.repos -[imports]-> mealie.backend.schema
+  mealie.backend.repos -[imports]-> mealie.backend.core
+  mealie.backend.repos -[imports]-> mealie.backend.db
+  mealie.backend.repos -[imports]-> mealie.backend.lang
+  mealie.backend.repos -[imports]-> mealie.backend.assets
+
+  mealie.backend.schema -[imports]-> mealie.backend.core
+  mealie.backend.schema -[imports]-> mealie.backend.lang
+  mealie.backend.schema -[imports]-> mealie.backend.pkgs
+
+  mealie.backend.db -[imports]-> mealie.backend.core
+  mealie.backend.db -[imports]-> mealie.backend.schema
+
+  mealie.backend.core -[imports]-> mealie.backend.schema
+  mealie.backend.core -[imports]-> mealie.backend.lang
+
+  mealie.backend.lang -[imports]-> mealie.backend.pkgs
+
+  mealie.backend.middleware -[imports]-> mealie.backend.lang
+
+  mealie.backend.app-mod -[imports]-> mealie.backend.core
+  mealie.backend.app-mod -[imports]-> mealie.backend.db
+  mealie.backend.app-mod -[imports]-> mealie.backend.middleware
+  mealie.backend.app-mod -[imports]-> mealie.backend.routes
+  mealie.backend.app-mod -[imports]-> mealie.backend.services
+
+  mealie.backend.main-mod -[imports]-> mealie.backend.app-mod
+
+  // Layering violations (from grimp.dot)
+  mealie.backend.services -[violation]-> mealie.backend.routes "scheduler imports from controller" {
+    #layering-violation
+  }
+  mealie.backend.repos -[violation]-> mealie.backend.services "imports QueryFilterBuilder + seeder" {
+    #layering-violation
+  }
+  mealie.backend.schema -[violation]-> mealie.backend.db "imports SqlAlchemyBase + ORM models" {
+    #layering-violation
+  }
+  mealie.backend.schema -[violation]-> mealie.backend.services "imports service types" {
+    #layering-violation
+  }
+  mealie.backend.db -[violation]-> mealie.backend.repos "init_db imports repos" {
+    #layering-violation
+  }
+  mealie.backend.db -[violation]-> mealie.backend.services "init_db imports services" {
+    #layering-violation
+  }
+  mealie.backend.core -[violation]-> mealie.backend.repos "security providers import repos" {
+    #layering-violation
+  }
+  mealie.backend.core -[violation]-> mealie.backend.services "credentials_provider imports user_service" {
+    #layering-violation
+  }
+  mealie.backend.core -[violation]-> mealie.backend.db "dependencies imports db_setup" {
+    #layering-violation
+  }
+}

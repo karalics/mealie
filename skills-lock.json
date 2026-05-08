@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "skills": {
+    "add-new-element-shape": {
+      "source": "likec4/likec4",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/add-new-element-shape/SKILL.md",
+      "computedHash": "9ebb9239919d7aa2b1b232c1c1153e995614197b805e393755c462346213a7df"
+    },
+    "arc42": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation/arc42/SKILL.md",
+      "computedHash": "ddeccd08b7645f9a6569c06b95e7d32d6e4455c13f8e23a965159b190c64d1a8"
+    },
+    "changeset-generator": {
+      "source": "likec4/likec4",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/changeset-generator/SKILL.md",
+      "computedHash": "eb9418116c8358207c74a6cbfbb8912b5e091cd692e1e1533456a62fcd3c0175"
+    },
+    "create-or-audit-agent": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/meta/create-or-audit-agent/SKILL.md",
+      "computedHash": "ca63f8f9e00adae1d03ccab245694d0ed808afd38cd82e127ccfcbef343eca6e"
+    },
+    "create-or-audit-claude-md": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/meta/create-or-audit-claude-md/SKILL.md",
+      "computedHash": "95a5e4672a6497e1c22b72e685a2cd966b913941b9629c6d5cd722f5ffe5a01e"
+    },
+    "create-or-audit-hook": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/meta/create-or-audit-hook/SKILL.md",
+      "computedHash": "2550bfd7d58effa0a6db22ed8ba79468b39d2f7db39f5bec522b4ce63d9c8889"
+    },
+    "create-or-audit-skill": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/meta/create-or-audit-skill/SKILL.md",
+      "computedHash": "34977aafffa45d8fb948693f9c01a892afb67862eba43f23511440a4a1c61d18"
+    },
+    "create-pr": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/create-pr/SKILL.md",
+      "computedHash": "c4bc7d681ccd19a16893f7563af68125031b593670e99ed82b0614f2a6fc05e7"
+    },
+    "dispatching-parallel-agents": {
+      "source": "likec4/likec4",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/dispatching-parallel-agents/SKILL.md",
+      "computedHash": "534432f7d0af6f567ec505ef251e6bbf0a8f2d12a34d9da9517fb131dd9c8646"
+    },
+    "document-decision": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation/document-decision/SKILL.md",
+      "computedHash": "ae297da7f774c644b21e1e18b84888458a525989707349500f18ae385f473943"
+    },
+    "document-feature": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation/document-feature/SKILL.md",
+      "computedHash": "1a1d71e182021e13a40573f9d19ca7f68af43d37d100ae78e456a2885a125bca"
+    },
+    "explain": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation/explain/SKILL.md",
+      "computedHash": "621cd0b397f715a8845702c8b75e2c4180e13b6abc41cc952b7eb2efe5734cd7"
+    },
+    "implement-feedback-from-pr": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/implement-feedback-from-pr/SKILL.md",
+      "computedHash": "a80e259ef3302961c2a0501328645e47f174481afb1cfb3b4a104de0787d3f9d"
+    },
+    "likec4-dsl": {
+      "source": "likec4/likec4",
+      "sourceType": "github",
+      "skillPath": "skills/likec4-dsl/SKILL.md",
+      "computedHash": "1fcf1c0db8661404247f99c89bded49cf24d70d7f1c64090682e204cfbe3f619"
+    },
+    "merge-main": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/merge-main/SKILL.md",
+      "computedHash": "8e8e95dab243c84d71bb36bd0d02e61c49644dd4eed40989be5e859d12d852bd"
+    },
+    "plan-issue": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/planning/plan-issue/SKILL.md",
+      "computedHash": "b05a4832b4c6d92df259691b64db7b8619344e356423aeaa212bce10d4d8432f"
+    },
+    "refactor": {
+      "source": "likec4/likec4",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/refactor/SKILL.md",
+      "computedHash": "87789a786b96f99ba0680e89345a975106e10e7db1071c7cdc2e76d507c449d6"
+    },
+    "reflect": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/meta/reflect/SKILL.md",
+      "computedHash": "9cabc2facad21b32f1d7558ec39e4416c7d8e999b565c06b7307715812721df9"
+    },
+    "review-diff": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/review-diff/SKILL.md",
+      "computedHash": "d859725944bd022f2a212904b00819a89e5ba5f4590edf7a1e7c67350abcde07"
+    },
+    "skill-name-here": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/meta/create-or-audit-skill/templates/SKILL.md",
+      "computedHash": "416be8d40f0789082287ca5b5394a64419b3212e3948b71272308b0b49b2548f"
+    },
+    "splice-issue": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/workflow/splice-issue/SKILL.md",
+      "computedHash": "b3c663388eab80adf81d71514e922d1e2997185998ee5f1f02391bd2475f11ab"
+    },
+    "system-overview": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation/system-overview/SKILL.md",
+      "computedHash": "bec2ca7621ae9635161f476098ac33ed308128089d535c387fb64bca4e27997d"
+    },
+    "update-doc": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation/update-doc/SKILL.md",
+      "computedHash": "36ae76e156c54ee82ded861035414f71c4398e8ea166634c4042667f6c0c9cc9"
+    },
+    "write-doc": {
+      "source": "thommann/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation/write-doc/SKILL.md",
+      "computedHash": "2d4d78893f4010d96fbb13e4044b402a3a00c755cbf75d920707d5503f5f589d"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+// Code-level view for mealie.pkgs
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.pkgs {
+    cache = module "cache"
+    cache-cache_key = module "cache.cache_key"
+    i18n = module "i18n"
+    i18n-json_provider = module "i18n.json_provider"
+    i18n-provider_factory = module "i18n.provider_factory"
+    img = module "img"
+    img-minify = module "img.minify"
+    safehttp = module "safehttp"
+    safehttp-transport = module "safehttp.transport"
+    stats = module "stats"
+    stats-fs_stats = module "stats.fs_stats"
+  }
+
+  // Internal imports within mealie.pkgs
+  mealie.backend.pkgs.cache -[imports]-> mealie.backend.pkgs.cache-cache_key
+  mealie.backend.pkgs.i18n -[imports]-> mealie.backend.pkgs.i18n-json_provider
+  mealie.backend.pkgs.i18n -[imports]-> mealie.backend.pkgs.i18n-provider_factory
+  mealie.backend.pkgs.i18n-provider_factory -[imports]-> mealie.backend.pkgs.i18n-json_provider
+  mealie.backend.pkgs.img -[imports]-> mealie.backend.pkgs.img-minify
+  mealie.backend.pkgs.safehttp -[imports]-> mealie.backend.pkgs.safehttp-transport
+  mealie.backend.pkgs.stats -[imports]-> mealie.backend.pkgs.stats-fs_stats
+
+  // Inbound imports from other packages into mealie.pkgs
+  mealie.backend.lang -> mealie.backend.pkgs.i18n
+  mealie.backend.routes -> mealie.backend.pkgs.cache
+  mealie.backend.routes -> mealie.backend.pkgs.img
+  mealie.backend.routes -> mealie.backend.pkgs.stats-fs_stats
+  mealie.backend.schema -> mealie.backend.pkgs.stats-fs_stats
+  mealie.backend.services -> mealie.backend.pkgs.cache
+  mealie.backend.services -> mealie.backend.pkgs.cache-cache_key
+  mealie.backend.services -> mealie.backend.pkgs.img
+  mealie.backend.services -> mealie.backend.pkgs.safehttp
+  mealie.backend.services -> mealie.backend.pkgs.stats-fs_stats
+}
+
+views {
+  view code-pkgs of mealie.backend.pkgs {
+    title "Code — mealie.pkgs"
+    description "Module-level imports within mealie.pkgs (from grimp.dot)"
+
+    group "cache" {
+      include mealie.backend.pkgs.cache-cache_key
+    }
+    group "i18n" {
+      include mealie.backend.pkgs.i18n-json_provider, mealie.backend.pkgs.i18n-provider_factory
+    }
+    group "img" {
+      include mealie.backend.pkgs.img-minify
+    }
+    group "pkgs (root)" {
+      include mealie.backend.pkgs.cache, mealie.backend.pkgs.i18n, mealie.backend.pkgs.img, mealie.backend.pkgs.safehttp, mealie.backend.pkgs.stats
+    }
+    group "safehttp" {
+      include mealie.backend.pkgs.safehttp-transport
+    }
+    group "stats" {
+      include mealie.backend.pkgs.stats-fs_stats
+    }
+
+    include mealie.backend.pkgs.* -> mealie.backend.pkgs.*
+
+    // Boundary components
+    include mealie.backend.lang, mealie.backend.routes, mealie.backend.schema, mealie.backend.services
+    include mealie.backend.pkgs.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.pkgs.*
+
+    autoLayout TopBottom
+  }
+}

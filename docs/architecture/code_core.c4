@@ -1,0 +1,143 @@
+// Code-level view for mealie.core
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.core {
+    config = module "config"
+    dependencies = module "dependencies"
+    dependencies-dependencies = module "dependencies.dependencies"
+    exceptions = module "exceptions"
+    release_checker = module "release_checker"
+    root_logger = module "root_logger"
+    security = module "security"
+    security-hasher = module "security.hasher"
+    security-providers = module "security.providers"
+    security-providers-auth_provider = module "security.providers.auth_provider"
+    security-providers-credentials_provider = module "security.providers.credentials_provider"
+    security-providers-ldap_provider = module "security.providers.ldap_provider"
+    security-providers-openid_provider = module "security.providers.openid_provider"
+    security-security = module "security.security"
+    settings = module "settings"
+    settings-db_providers = module "settings.db_providers"
+    settings-directories = module "settings.directories"
+    settings-settings = module "settings.settings"
+    settings-static = module "settings.static"
+    settings-themes = module "settings.themes"
+  }
+
+  // Internal imports within mealie.core
+  mealie.backend.core.config -[imports]-> mealie.backend.core.settings
+  mealie.backend.core.dependencies -[imports]-> mealie.backend.core.dependencies-dependencies
+  mealie.backend.core.dependencies-dependencies -[imports]-> mealie.backend.core.config
+  mealie.backend.core.dependencies-dependencies -[imports]-> mealie.backend.core.root_logger
+  mealie.backend.core.root_logger -[imports]-> mealie.backend.core.config
+  mealie.backend.core.security -[imports]-> mealie.backend.core.security-security
+  mealie.backend.core.security-hasher -[imports]-> mealie.backend.core.config
+  mealie.backend.core.security-providers -[imports]-> mealie.backend.core.security-providers-auth_provider
+  mealie.backend.core.security-providers -[imports]-> mealie.backend.core.security-providers-credentials_provider
+  mealie.backend.core.security-providers -[imports]-> mealie.backend.core.security-providers-ldap_provider
+  mealie.backend.core.security-providers -[imports]-> mealie.backend.core.security-providers-openid_provider
+  mealie.backend.core.security-providers-auth_provider -[imports]-> mealie.backend.core.config
+  mealie.backend.core.security-providers-credentials_provider -[imports]-> mealie.backend.core.config
+  mealie.backend.core.security-providers-credentials_provider -[imports]-> mealie.backend.core.exceptions
+  mealie.backend.core.security-providers-credentials_provider -[imports]-> mealie.backend.core.root_logger
+  mealie.backend.core.security-providers-credentials_provider -[imports]-> mealie.backend.core.security-hasher
+  mealie.backend.core.security-providers-credentials_provider -[imports]-> mealie.backend.core.security-providers-auth_provider
+  mealie.backend.core.security-providers-ldap_provider -[imports]-> mealie.backend.core.config
+  mealie.backend.core.security-providers-ldap_provider -[imports]-> mealie.backend.core.root_logger
+  mealie.backend.core.security-providers-ldap_provider -[imports]-> mealie.backend.core.security-providers-credentials_provider
+  mealie.backend.core.security-providers-openid_provider -[imports]-> mealie.backend.core.config
+  mealie.backend.core.security-providers-openid_provider -[imports]-> mealie.backend.core.exceptions
+  mealie.backend.core.security-providers-openid_provider -[imports]-> mealie.backend.core.root_logger
+  mealie.backend.core.security-providers-openid_provider -[imports]-> mealie.backend.core.security-providers-auth_provider
+  mealie.backend.core.security-security -[imports]-> mealie.backend.core.config
+  mealie.backend.core.security-security -[imports]-> mealie.backend.core.root_logger
+  mealie.backend.core.security-security -[imports]-> mealie.backend.core.security-hasher
+  mealie.backend.core.security-security -[imports]-> mealie.backend.core.security-providers-auth_provider
+  mealie.backend.core.security-security -[imports]-> mealie.backend.core.security-providers-credentials_provider
+  mealie.backend.core.security-security -[imports]-> mealie.backend.core.security-providers-ldap_provider
+  mealie.backend.core.settings -[imports]-> mealie.backend.core.settings-directories
+  mealie.backend.core.settings -[imports]-> mealie.backend.core.settings-settings
+  mealie.backend.core.settings-settings -[imports]-> mealie.backend.core.root_logger
+  mealie.backend.core.settings-settings -[imports]-> mealie.backend.core.settings-db_providers
+  mealie.backend.core.settings-settings -[imports]-> mealie.backend.core.settings-static
+  mealie.backend.core.settings-settings -[imports]-> mealie.backend.core.settings-themes
+
+  // Outbound imports from mealie.core to other packages
+  mealie.backend.core.dependencies-dependencies -> mealie.backend.db
+  mealie.backend.core.dependencies-dependencies -> mealie.backend.repos
+  mealie.backend.core.dependencies-dependencies -> mealie.backend.schema
+  mealie.backend.core.exceptions -> mealie.backend.lang
+  mealie.backend.core.security-providers-auth_provider -> mealie.backend.repos
+  mealie.backend.core.security-providers-auth_provider -> mealie.backend.schema
+  mealie.backend.core.security-providers-credentials_provider -> mealie.backend.db
+  mealie.backend.core.security-providers-credentials_provider -> mealie.backend.repos
+  mealie.backend.core.security-providers-credentials_provider -> mealie.backend.schema
+  mealie.backend.core.security-providers-credentials_provider -> mealie.backend.services
+  mealie.backend.core.security-providers-ldap_provider -> mealie.backend.db
+  mealie.backend.core.security-providers-ldap_provider -> mealie.backend.repos
+  mealie.backend.core.security-providers-ldap_provider -> mealie.backend.schema
+  mealie.backend.core.security-providers-openid_provider -> mealie.backend.db
+  mealie.backend.core.security-providers-openid_provider -> mealie.backend.repos
+  mealie.backend.core.security-security -> mealie.backend.schema
+
+  // Inbound imports from other packages into mealie.core
+  mealie.backend.app-mod -> mealie.backend.core.config
+  mealie.backend.app-mod -> mealie.backend.core.root_logger
+  mealie.backend.app-mod -> mealie.backend.core.settings-static
+  mealie.backend.db -> mealie.backend.core.config
+  mealie.backend.db -> mealie.backend.core.root_logger
+  mealie.backend.repos -> mealie.backend.core.config
+  mealie.backend.repos -> mealie.backend.core.root_logger
+  mealie.backend.repos -> mealie.backend.core.security
+  mealie.backend.routes -> mealie.backend.core.config
+  mealie.backend.routes -> mealie.backend.core.dependencies
+  mealie.backend.routes -> mealie.backend.core.dependencies-dependencies
+  mealie.backend.routes -> mealie.backend.core.exceptions
+  mealie.backend.routes -> mealie.backend.core.release_checker
+  mealie.backend.routes -> mealie.backend.core.root_logger
+  mealie.backend.routes -> mealie.backend.core.security
+  mealie.backend.routes -> mealie.backend.core.security-providers-credentials_provider
+  mealie.backend.routes -> mealie.backend.core.security-providers-openid_provider
+  mealie.backend.routes -> mealie.backend.core.security-security
+  mealie.backend.routes -> mealie.backend.core.settings-directories
+  mealie.backend.routes -> mealie.backend.core.settings-settings
+  mealie.backend.routes -> mealie.backend.core.settings-static
+  mealie.backend.schema -> mealie.backend.core.config
+  mealie.backend.schema -> mealie.backend.core.exceptions
+  mealie.backend.schema -> mealie.backend.core.root_logger
+  mealie.backend.services -> mealie.backend.core.config
+  mealie.backend.services -> mealie.backend.core.dependencies-dependencies
+  mealie.backend.services -> mealie.backend.core.exceptions
+  mealie.backend.services -> mealie.backend.core.root_logger
+  mealie.backend.services -> mealie.backend.core.security
+}
+
+views {
+  view code-core of mealie.backend.core {
+    title "Code — mealie.core"
+    description "Module-level imports within mealie.core (from grimp.dot)"
+
+    group "dependencies" {
+      include mealie.backend.core.dependencies-dependencies
+    }
+    group "core (root)" {
+      include mealie.backend.core.config, mealie.backend.core.dependencies, mealie.backend.core.exceptions, mealie.backend.core.release_checker, mealie.backend.core.root_logger, mealie.backend.core.security, mealie.backend.core.settings
+    }
+    group "security" {
+      include mealie.backend.core.security-hasher, mealie.backend.core.security-providers, mealie.backend.core.security-providers-auth_provider, mealie.backend.core.security-providers-credentials_provider, mealie.backend.core.security-providers-ldap_provider, mealie.backend.core.security-providers-openid_provider, mealie.backend.core.security-security
+    }
+    group "settings" {
+      include mealie.backend.core.settings-db_providers, mealie.backend.core.settings-directories, mealie.backend.core.settings-settings, mealie.backend.core.settings-static, mealie.backend.core.settings-themes
+    }
+
+    include mealie.backend.core.* -> mealie.backend.core.*
+
+    // Boundary components
+    include mealie.backend.app-mod, mealie.backend.db, mealie.backend.lang, mealie.backend.repos, mealie.backend.routes, mealie.backend.schema, mealie.backend.services
+    include mealie.backend.core.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.core.*
+
+    autoLayout TopBottom
+  }
+}

@@ -1,0 +1,38 @@
+specification {
+  element actor {
+    notation "Person"
+    style { shape person }
+  }
+  element external-system {
+    notation "External System"
+    style { color secondary }
+  }
+  element system {
+    notation "System"
+  }
+  element container {
+    notation "Container"
+  }
+  element component {
+    notation "Component"
+    style { shape component }
+  }
+  element storage {
+    notation "Data Store"
+    style { shape storage }
+  }
+  element module {
+    notation "Python Module"
+    style { shape rectangle }
+  }
+
+  relationship imports { color green; line solid }
+  relationship violation { color red; line dashed }
+  relationship http { color sky; line solid }
+  relationship smtp-rel { color amber; line solid }
+  relationship ldap-rel { color indigo; line solid }
+
+  tag layering-violation
+  tag entry-point
+  tag standalone
+}

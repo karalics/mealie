@@ -1,0 +1,32 @@
+// Code-level view for mealie.main
+// Generated from grimp.dot — do not edit manually
+
+model {
+  extend mealie.backend.main-mod {
+    _init = module "__init__"
+  }
+
+
+  // Outbound imports from mealie.main to other packages
+  mealie.backend.main-mod._init -> mealie.backend.app-mod
+}
+
+views {
+  view code-main of mealie.backend.main-mod {
+    title "Code — mealie.main"
+    description "Module-level imports within mealie.main (from grimp.dot)"
+
+    group "main (root)" {
+      include mealie.backend.main-mod._init
+    }
+
+    include mealie.backend.main-mod.* -> mealie.backend.main-mod.*
+
+    // Boundary components
+    include mealie.backend.app-mod
+    include mealie.backend.main-mod.* -> mealie.backend.*
+    include mealie.backend.* -> mealie.backend.main-mod.*
+
+    autoLayout TopBottom
+  }
+}
