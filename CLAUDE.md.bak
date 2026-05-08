@@ -1,0 +1,79 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Mealie — self-hosted recipe manager, meal planner, and shopping list. FastAPI backend (Python 3.12), Nuxt frontend (Vue 3 + TypeScript), SQLAlchemy ORM supporting SQLite (default) and PostgreSQL.
+
+Branch: `mealie-next` is the primary development branch.
+
+## Commands
+
+All commands use [Task](https://taskfile.dev/) (see `Taskfile.yml`). The `.env` / `.dev.env` files are loaded automatically.
+
+```bash
+task setup                # one-time: uv sync + yarn install + pre-commit
+task py                   # backend on :9000 (Swagger at /docs)
+task ui                   # frontend on :3000
+task dev:services         # Postgres + mailpit via docker compose
+task dev:generate         # REQUIRED after Pydantic schema changes — regenerates TS types + schema __init__.py
+
+task py:test              # pytest (args: task py:test -- -k test_name)
+task py:test -- -x tests/unit_tests/test_foo.py   # single test file, stop on first failure
+task py:lint              # ruff check
+task py:format            # ruff format
+task py:mypy              # type checking
+task py:check             # all of the above combined
+
+task ui:test              # vitest
+task ui:lint              # eslint
+task ui:check             # frontend lint + test
+
+task py:migrate -- "description"   # generate Alembic migration
+task py:postgres                   # run backend against containerized Postgres
+
+# Builds
+task py:package            # build Python sdist + wheel into dist/ (includes frontend)
+task ui:build              # build Nuxt frontend (SSR) into frontend/dist
+task ui:generate           # generate static SPA frontend into frontend/dist (used for production)
+task docker:build-from-package   # build Docker image from dist/ (runs py:package first)
+task docker:prod           # build + run production Docker compose stack
+```
+
+Always use `uv run` (not raw `python`/`pip`) for Python commands.
+
+## Architecture
+
+**Backend follows Repository-Service-Controller:**
+
+- **Controllers** (`mealie/routes/**/controller_*.py`) — inherit `BaseUserController` / `BaseAdminController`, handle HTTP, delegate to services
+- **Services** (`mealie/services/`) — business logic, inherit `BaseService`
+- **Repositories** (`mealie/repos/`) — data access via `AllRepositories` factory, accessed through DI: `repos: AllRepositories = Depends(get_repositories)`
+- **Schemas** (`mealie/schema/`) — Pydantic models with `*In`, `*Out`, `*Create`, `*Update` suffixes
+- **DB models** (`mealie/db/models/`) — SQLAlchemy, migrations in `mealie/alembic/`
+- **Core** (`mealie/core/`) — settings (`get_app_settings()` singleton), security, dependency injection
+- **Pkgs** (`mealie/pkgs/`) — generic utilities (cache, i18n, img, safehttp, stats)
+
+Routes mount at `/api` via `mealie/routes/__init__.py`. In production, the frontend is statically generated and served via `mealie/routes/spa/`.
+
+**Multi-tenancy:** all data scoped to groups and households. Repositories auto-filter by context. Groups contain households; households contain recipes, meal plans, shopping lists.
+
+**OpenAI integration:** `mealie/services/openai/` wraps the OpenAI SDK for ingredient parsing and recipe-from-image. Settings via `OPENAI_*` env vars in `mealie/core/settings/`.
+
+**Frontend:** Nuxt composables for state (no Vuex). API clients in `frontend/app/lib/api/` extend `BaseCRUDAPI`. Types in `frontend/app/lib/api/types/` are auto-generated — never edit manually.
+
+## Key Constraints
+
+- After Pydantic schema changes, run `task dev:generate` to regenerate TypeScript types and schema `__init__.py` exports
+- Only modify `en-US` locale files — other locales managed by Crowdin
+- Don't manually edit `frontend/app/lib/api/types/` or `mealie/schema/*/__init__.py`
+- Use DI for sessions (`Depends(generate_session)`) or `session_context()` in scripts — never create sessions manually
+- Ruff config: line-length 120, target py312 (see `pyproject.toml [tool.ruff]`)
+
+## Testing
+
+- Test config in `pyproject.toml [tool.pytest.ini_options]`; test classes match `*Tests`, test files `test_*`
+- Fixtures in `tests/fixtures/`; `api_client` fixture provides a `TestClient` with session overrides
+- `tests/conftest.py` sets `PRODUCTION=True`, `TESTING=True` env before importing the app
+- CI tests against both SQLite and PostgreSQL matrices (`.github/workflows/test-backend.yml`)
